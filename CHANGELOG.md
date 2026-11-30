@@ -28,6 +28,10 @@ first was confirmed was built as an RBF replacement of it and never reached the 
   an input with sequence below `0xfffffffe` (BIP-125). For Bitcoin an incoming unconfirmed non-RBF
   transfer no longer blocks sending
 - An input without `sequence` (0, omitted by Blockbook) failed to parse, now it is 0
+- `convertMessageForOpReturn` cut a message longer than 80 bytes in the middle of a multibyte
+  character: it became U+FFFD (3 bytes) and the OP_RETURN payload grew to 82 bytes, over the default
+  relay limit (Litecoin Core, older Bitcoin Core). Now the message is truncated on a character
+  boundary and encodes to at most 80 bytes
 - Example `LTCNodeRepoImpl` (litecoinspace.org): `fetchUtxosV1(confirmed: false)` returned only
   unconfirmed outputs, now all of them, as Blockbook
 
