@@ -10,14 +10,11 @@ String _segwit(int seed) => ECPrivate.fromBytes(
 ).getPublic().toSegwitAddress().toAddress(LitecoinNetwork.mainnet);
 
 /// Litecoin network supports Taproot, bitcoin_base does not
-String _taproot(int seed) =>
-    ECPrivate.fromBytes(
-          List.filled(32, seed),
-        )
-        .getPublic()
-        .toTaprootAddress()
-        .toAddress(BitcoinNetwork.mainnet)
-        .replaceFirst('bc1p', 'ltc1p');
+String _taproot(int seed) => ECPrivate.fromBytes(List.filled(32, seed))
+    .getPublic()
+    .toTaprootAddress()
+    .toAddress(BitcoinNetwork.mainnet)
+    .replaceFirst('bc1p', 'ltc1p');
 
 Vout _vout(int n, String address, {int value = 10000}) => Vout(
   valueInSatoshi: value,
@@ -32,6 +29,7 @@ TransactionBtcNode _tx(List<Vout> vout) => TransactionBtcNode(
   vin: [
     Vin(
       txId: 'aa' * 32,
+      vout: 0,
       sequence: 0xfffffffd,
       n: 0,
       addresses: [_sender],
@@ -52,11 +50,8 @@ void main() {
   group('TransactionBtcNode.onlyTransfersToOutputsOrThrow', () {
     test('litecoin: takes the transfer, skips the change', () {
       final recipient = _segwit(1);
-      final res =
-          _tx([
-            _vout(0, recipient),
-            _vout(1, _sender),
-          ]).onlyTransfersToOutputsOrThrow(
+      final res = _tx([_vout(0, recipient), _vout(1, _sender)])
+          .onlyTransfersToOutputsOrThrow(
             network: LitecoinNetwork.mainnet,
             includeMessage: false,
             senderAddress: _sender,

@@ -8,7 +8,7 @@ import 'package:tron_energy_wallet_core/tron_energy_wallet_core.dart';
 abstract interface class LTCExampleNodeRepo implements BTCNodeRepo {
   /// Fee rates in sat/vB
   Future<EstimateFeeModel> getEstimateFee({
-    required double amount,
+    required String amount,
     required AppBlockchain appBlockchain,
     required TokenWalletType tokenWalletType,
     String? recipientAddress,

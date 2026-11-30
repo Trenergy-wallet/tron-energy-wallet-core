@@ -26,10 +26,9 @@ Future<void> main() async {
     isTestnet: _useTestnet,
   );
 
-  // The same service as for Bitcoin: Litecoin differs only by the blockchain
-  // and the network (native SegWit address instead of Taproot)
-  final ltcService = TransactionsServiceBTCImpl(
-    appBlockchain: AppBlockchain.litecoin,
+  // Litecoin has no RBF: a pending transaction is not replaced, the next one
+  // spends its unconfirmed change
+  final ltcService = TransactionsServiceLTCImpl(
     network: _useTestnet ? LitecoinNetwork.testnet : LitecoinNetwork.mainnet,
     btcNodeRepo: nodeRepo,
     estimateFee: nodeRepo.getEstimateFee,

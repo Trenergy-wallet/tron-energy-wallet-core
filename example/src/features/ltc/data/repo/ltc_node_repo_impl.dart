@@ -24,7 +24,10 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
       ? 'https://litecoinspace.org/testnet/api'
       : 'https://litecoinspace.org/api';
 
-  /// Mempool API has no node cache, so v1 and v2 return the same data
+  /// Mempool API has one UTXO list, it takes the mempool into account: an
+  /// output spent by an unconfirmed transaction is not listed. v1 and v2 are
+  /// the same list. Unlike Blockbook v2 `confirmed: true` does not list it
+  /// either, the Litecoin service does not depend on that
   @override
   Future<List<AppUtxo>> fetchUtxosV1({
     required String address,
@@ -66,7 +69,7 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
 
   @override
   Future<EstimateFeeModel> getEstimateFee({
-    required double amount,
+    required String amount,
     required AppBlockchain appBlockchain,
     required TokenWalletType tokenWalletType,
     String? recipientAddress,
@@ -100,6 +103,8 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
     return response.body;
   }
 
+  /// [confirmed] true - only confirmed ones, false / null - all of them, as
+  /// Blockbook does
   Future<List<AppUtxo>> _fetchUtxos({
     required String address,
     bool? confirmed,
@@ -113,7 +118,7 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
     return [
       for (final e in utxos)
         if (_toUtxo(e, tip) case final utxo
-            when confirmed == null || (utxo.confirmations > 0) == confirmed)
+            when confirmed != true || utxo.confirmations > 0)
           utxo,
     ];
   }
@@ -135,6 +140,7 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
     final address = prevout?['scriptpubkey_address'] as String?;
     return Vin(
       txId: e['txid'] as String,
+      vout: e['vout'] as int,
       sequence: e['sequence'] as int,
       n: n,
       addresses: [?address],

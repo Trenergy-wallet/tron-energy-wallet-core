@@ -194,13 +194,10 @@ void main() {
     }
 
     test('connectionTimeout when the response is late', () async {
-      final repo = _repo(
-        (_) async {
-          await Future<void>.delayed(const Duration(milliseconds: 200));
-          return _json(<Object>[]);
-        },
-        requestTimeout: const Duration(milliseconds: 10),
-      );
+      final repo = _repo((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        return _json(<Object>[]);
+      }, requestTimeout: const Duration(milliseconds: 10));
 
       final error = await _thrown(repo.fetchUtxosV1(address: _address));
 
@@ -239,20 +236,15 @@ void main() {
       },
     );
 
-    test(
-      'checkedFromJsonException when a nested field is missing',
-      () async {
-        final json = _txJson();
-        (json['vout'] as List).cast<Map<String, dynamic>>().single.remove(
-          'hex',
-        );
-        final repo = _repo((_) => _json(json));
+    test('checkedFromJsonException when a nested field is missing', () async {
+      final json = _txJson();
+      (json['vout'] as List).cast<Map<String, dynamic>>().single.remove('hex');
+      final repo = _repo((_) => _json(json));
 
-        final error = await _thrown(repo.fetchTransaction(txId: _txId));
+      final error = await _thrown(repo.fetchTransaction(txId: _txId));
 
-        expect(error.code, ExceptionCode.checkedFromJsonException);
-      },
-    );
+      expect(error.code, ExceptionCode.checkedFromJsonException);
+    });
 
     test('checkedFromJsonException on a response of another shape', () async {
       final repo = _repo((_) => _json({'unexpected': true}));

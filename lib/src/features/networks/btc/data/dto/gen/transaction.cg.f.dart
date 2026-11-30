@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$TransactionBtcNodeDto {
 
 @JsonKey(name: 'txid') String get txId;// int? version,
- List<VinDto> get vin; List<VoutDto> get vout;@JsonKey(name: 'blockHeight') int get blockHeight; int get confirmations; bool get rbf; String get fees; int get size;@JsonKey(name: 'vsize') int get vSize;
+ List<VinDto> get vin; List<VoutDto> get vout;@JsonKey(name: 'blockHeight') int get blockHeight; int get confirmations;// Blockbook omits false (omitempty)
+ bool? get rbf; String get fees; int get size;@JsonKey(name: 'vsize') int get vSize;
 /// Create a copy of TransactionBtcNodeDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -49,7 +50,7 @@ abstract mixin class $TransactionBtcNodeDtoCopyWith<$Res>  {
   factory $TransactionBtcNodeDtoCopyWith(TransactionBtcNodeDto value, $Res Function(TransactionBtcNodeDto) _then) = _$TransactionBtcNodeDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'txid') String txId, List<VinDto> vin, List<VoutDto> vout,@JsonKey(name: 'blockHeight') int blockHeight, int confirmations, bool rbf, String fees, int size,@JsonKey(name: 'vsize') int vSize
+@JsonKey(name: 'txid') String txId, List<VinDto> vin, List<VoutDto> vout,@JsonKey(name: 'blockHeight') int blockHeight, int confirmations, bool? rbf, String fees, int size,@JsonKey(name: 'vsize') int vSize
 });
 
 
@@ -66,15 +67,15 @@ class _$TransactionBtcNodeDtoCopyWithImpl<$Res>
 
 /// Create a copy of TransactionBtcNodeDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = null,Object? fees = null,Object? size = null,Object? vSize = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = freezed,Object? fees = null,Object? size = null,Object? vSize = null,}) {
   return _then(_self.copyWith(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String,vin: null == vin ? _self.vin : vin // ignore: cast_nullable_to_non_nullable
 as List<VinDto>,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
 as List<VoutDto>,blockHeight: null == blockHeight ? _self.blockHeight : blockHeight // ignore: cast_nullable_to_non_nullable
 as int,confirmations: null == confirmations ? _self.confirmations : confirmations // ignore: cast_nullable_to_non_nullable
-as int,rbf: null == rbf ? _self.rbf : rbf // ignore: cast_nullable_to_non_nullable
-as bool,fees: null == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
+as int,rbf: freezed == rbf ? _self.rbf : rbf // ignore: cast_nullable_to_non_nullable
+as bool?,fees: null == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
 as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as int,vSize: null == vSize ? _self.vSize : vSize // ignore: cast_nullable_to_non_nullable
 as int,
@@ -159,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool? rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TransactionBtcNodeDto() when $default != null:
 return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirmations,_that.rbf,_that.fees,_that.size,_that.vSize);case _:
@@ -180,7 +181,7 @@ return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirma
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool? rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)  $default,) {final _that = this;
 switch (_that) {
 case _TransactionBtcNodeDto():
 return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirmations,_that.rbf,_that.fees,_that.size,_that.vSize);}
@@ -197,7 +198,7 @@ return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirma
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'txid')  String txId,  List<VinDto> vin,  List<VoutDto> vout, @JsonKey(name: 'blockHeight')  int blockHeight,  int confirmations,  bool? rbf,  String fees,  int size, @JsonKey(name: 'vsize')  int vSize)?  $default,) {final _that = this;
 switch (_that) {
 case _TransactionBtcNodeDto() when $default != null:
 return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirmations,_that.rbf,_that.fees,_that.size,_that.vSize);case _:
@@ -212,7 +213,7 @@ return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirma
 @JsonSerializable()
 
 class _TransactionBtcNodeDto extends TransactionBtcNodeDto {
-  const _TransactionBtcNodeDto({@JsonKey(name: 'txid') required this.txId, required final  List<VinDto> vin, required final  List<VoutDto> vout, @JsonKey(name: 'blockHeight') required this.blockHeight, required this.confirmations, required this.rbf, required this.fees, required this.size, @JsonKey(name: 'vsize') required this.vSize}): _vin = vin,_vout = vout,super._();
+  const _TransactionBtcNodeDto({@JsonKey(name: 'txid') required this.txId, required final  List<VinDto> vin, required final  List<VoutDto> vout, @JsonKey(name: 'blockHeight') required this.blockHeight, required this.confirmations, this.rbf, required this.fees, required this.size, @JsonKey(name: 'vsize') required this.vSize}): _vin = vin,_vout = vout,super._();
   factory _TransactionBtcNodeDto.fromJson(Map<String, dynamic> json) => _$TransactionBtcNodeDtoFromJson(json);
 
 @override@JsonKey(name: 'txid') final  String txId;
@@ -234,7 +235,8 @@ class _TransactionBtcNodeDto extends TransactionBtcNodeDto {
 
 @override@JsonKey(name: 'blockHeight') final  int blockHeight;
 @override final  int confirmations;
-@override final  bool rbf;
+// Blockbook omits false (omitempty)
+@override final  bool? rbf;
 @override final  String fees;
 @override final  int size;
 @override@JsonKey(name: 'vsize') final  int vSize;
@@ -272,7 +274,7 @@ abstract mixin class _$TransactionBtcNodeDtoCopyWith<$Res> implements $Transacti
   factory _$TransactionBtcNodeDtoCopyWith(_TransactionBtcNodeDto value, $Res Function(_TransactionBtcNodeDto) _then) = __$TransactionBtcNodeDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'txid') String txId, List<VinDto> vin, List<VoutDto> vout,@JsonKey(name: 'blockHeight') int blockHeight, int confirmations, bool rbf, String fees, int size,@JsonKey(name: 'vsize') int vSize
+@JsonKey(name: 'txid') String txId, List<VinDto> vin, List<VoutDto> vout,@JsonKey(name: 'blockHeight') int blockHeight, int confirmations, bool? rbf, String fees, int size,@JsonKey(name: 'vsize') int vSize
 });
 
 
@@ -289,15 +291,15 @@ class __$TransactionBtcNodeDtoCopyWithImpl<$Res>
 
 /// Create a copy of TransactionBtcNodeDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = null,Object? fees = null,Object? size = null,Object? vSize = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = freezed,Object? fees = null,Object? size = null,Object? vSize = null,}) {
   return _then(_TransactionBtcNodeDto(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String,vin: null == vin ? _self._vin : vin // ignore: cast_nullable_to_non_nullable
 as List<VinDto>,vout: null == vout ? _self._vout : vout // ignore: cast_nullable_to_non_nullable
 as List<VoutDto>,blockHeight: null == blockHeight ? _self.blockHeight : blockHeight // ignore: cast_nullable_to_non_nullable
 as int,confirmations: null == confirmations ? _self.confirmations : confirmations // ignore: cast_nullable_to_non_nullable
-as int,rbf: null == rbf ? _self.rbf : rbf // ignore: cast_nullable_to_non_nullable
-as bool,fees: null == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
+as int,rbf: freezed == rbf ? _self.rbf : rbf // ignore: cast_nullable_to_non_nullable
+as bool?,fees: null == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
 as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as int,vSize: null == vSize ? _self.vSize : vSize // ignore: cast_nullable_to_non_nullable
 as int,
@@ -311,8 +313,8 @@ as int,
 /// @nodoc
 mixin _$VinDto {
 
-@JsonKey(name: 'txid') String? get txId;// int? vout,
- int? get sequence; int? get n; List<String>? get addresses;@JsonKey(name: 'isAddress') bool? get isAddress; String? get value;
+@JsonKey(name: 'txid') String? get txId;// Blockbook omits 0 (omitempty), as for sequence
+ int? get vout; int? get sequence; int? get n; List<String>? get addresses;@JsonKey(name: 'isAddress') bool? get isAddress; String? get value;
 /// Create a copy of VinDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -325,16 +327,16 @@ $VinDtoCopyWith<VinDto> get copyWith => _$VinDtoCopyWithImpl<VinDto>(this as Vin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,value);
+int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,value);
 
 @override
 String toString() {
-  return 'VinDto(txId: $txId, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
+  return 'VinDto(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
 }
 
 
@@ -345,7 +347,7 @@ abstract mixin class $VinDtoCopyWith<$Res>  {
   factory $VinDtoCopyWith(VinDto value, $Res Function(VinDto) _then) = _$VinDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'txid') String? txId, int? sequence, int? n, List<String>? addresses,@JsonKey(name: 'isAddress') bool? isAddress, String? value
+@JsonKey(name: 'txid') String? txId, int? vout, int? sequence, int? n, List<String>? addresses,@JsonKey(name: 'isAddress') bool? isAddress, String? value
 });
 
 
@@ -362,10 +364,11 @@ class _$VinDtoCopyWithImpl<$Res>
 
 /// Create a copy of VinDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? txId = freezed,Object? sequence = freezed,Object? n = freezed,Object? addresses = freezed,Object? isAddress = freezed,Object? value = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? txId = freezed,Object? vout = freezed,Object? sequence = freezed,Object? n = freezed,Object? addresses = freezed,Object? isAddress = freezed,Object? value = freezed,}) {
   return _then(_self.copyWith(
 txId: freezed == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
-as String?,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
+as String?,vout: freezed == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
+as int?,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int?,n: freezed == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int?,addresses: freezed == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<String>?,isAddress: freezed == isAddress ? _self.isAddress : isAddress // ignore: cast_nullable_to_non_nullable
@@ -452,10 +455,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String? txId,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String? txId,  int? vout,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VinDto() when $default != null:
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);case _:
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);case _:
   return orElse();
 
 }
@@ -473,10 +476,10 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String? txId,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'txid')  String? txId,  int? vout,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)  $default,) {final _that = this;
 switch (_that) {
 case _VinDto():
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);}
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -490,10 +493,10 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'txid')  String? txId,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'txid')  String? txId,  int? vout,  int? sequence,  int? n,  List<String>? addresses, @JsonKey(name: 'isAddress')  bool? isAddress,  String? value)?  $default,) {final _that = this;
 switch (_that) {
 case _VinDto() when $default != null:
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);case _:
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.value);case _:
   return null;
 
 }
@@ -505,11 +508,12 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 @JsonSerializable()
 
 class _VinDto extends VinDto {
-  const _VinDto({@JsonKey(name: 'txid') this.txId, this.sequence, this.n, final  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress, this.value}): _addresses = addresses,super._();
+  const _VinDto({@JsonKey(name: 'txid') this.txId, this.vout, this.sequence, this.n, final  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress, this.value}): _addresses = addresses,super._();
   factory _VinDto.fromJson(Map<String, dynamic> json) => _$VinDtoFromJson(json);
 
 @override@JsonKey(name: 'txid') final  String? txId;
-// int? vout,
+// Blockbook omits 0 (omitempty), as for sequence
+@override final  int? vout;
 @override final  int? sequence;
 @override final  int? n;
  final  List<String>? _addresses;
@@ -537,16 +541,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,value);
+int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,value);
 
 @override
 String toString() {
-  return 'VinDto(txId: $txId, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
+  return 'VinDto(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
 }
 
 
@@ -557,7 +561,7 @@ abstract mixin class _$VinDtoCopyWith<$Res> implements $VinDtoCopyWith<$Res> {
   factory _$VinDtoCopyWith(_VinDto value, $Res Function(_VinDto) _then) = __$VinDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'txid') String? txId, int? sequence, int? n, List<String>? addresses,@JsonKey(name: 'isAddress') bool? isAddress, String? value
+@JsonKey(name: 'txid') String? txId, int? vout, int? sequence, int? n, List<String>? addresses,@JsonKey(name: 'isAddress') bool? isAddress, String? value
 });
 
 
@@ -574,10 +578,11 @@ class __$VinDtoCopyWithImpl<$Res>
 
 /// Create a copy of VinDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? txId = freezed,Object? sequence = freezed,Object? n = freezed,Object? addresses = freezed,Object? isAddress = freezed,Object? value = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? txId = freezed,Object? vout = freezed,Object? sequence = freezed,Object? n = freezed,Object? addresses = freezed,Object? isAddress = freezed,Object? value = freezed,}) {
   return _then(_VinDto(
 txId: freezed == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
-as String?,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
+as String?,vout: freezed == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
+as int?,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int?,n: freezed == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int?,addresses: freezed == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<String>?,isAddress: freezed == isAddress ? _self.isAddress : isAddress // ignore: cast_nullable_to_non_nullable

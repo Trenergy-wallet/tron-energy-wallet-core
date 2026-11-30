@@ -124,7 +124,7 @@ sealed class Vin with _$Vin {
   /// DTO of input Vin
   const factory Vin({
     required String txId,
-    // required int vout,
+    required int vout,
     required int sequence,
     required int n,
     required List<String> addresses,
