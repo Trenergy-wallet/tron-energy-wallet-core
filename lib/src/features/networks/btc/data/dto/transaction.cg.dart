@@ -4,6 +4,9 @@ import 'package:tron_energy_wallet_core/tron_energy_wallet_core.dart';
 part 'gen/transaction.cg.f.dart';
 part 'gen/transaction.cg.g.dart';
 
+/// BIP-125: an input with a lower sequence signals replaceability
+const _bip125NonRbfSequence = 0xfffffffe;
+
 /// A model for querying a node for transaction information.
 @freezed
 sealed class TransactionBtcNodeDto with _$TransactionBtcNodeDto {
@@ -14,7 +17,8 @@ sealed class TransactionBtcNodeDto with _$TransactionBtcNodeDto {
     required List<VoutDto> vout,
     @JsonKey(name: 'blockHeight') required int blockHeight,
     required int confirmations,
-    required bool rbf,
+    // Blockbook omits false (omitempty)
+    bool? rbf,
     required String fees,
     required int size,
     @JsonKey(name: 'vsize') required int vSize,
@@ -28,14 +32,20 @@ sealed class TransactionBtcNodeDto with _$TransactionBtcNodeDto {
 
   /// TransactionBtcNodeDto => TransactionBtcNode
   TransactionBtcNode toDomainOrThrow() {
+    final vins = vin.map((e) => e.toDomainOrThrow()).toList();
     return TransactionBtcNode(
       txId: txId,
-      vin: vin.map((e) => e.toDomainOrThrow()).toList(),
+      vin: vins,
       vout: vout.map((e) => e.toDomainOrThrow()).toList(),
       blockHeight: blockHeight,
       confirmations: confirmations,
       fees: int.parse(fees),
-      rbf: rbf,
+      // Without the field derive it the same way Blockbook does: only for an
+      // unconfirmed transaction
+      rbf:
+          rbf ??
+          (confirmations == 0 &&
+              vins.any((v) => v.sequence < _bip125NonRbfSequence)),
       size: size,
       vSize: vSize,
     );
@@ -48,7 +58,8 @@ sealed class VinDto with _$VinDto {
   /// DTO Vin
   const factory VinDto({
     @JsonKey(name: 'txid') String? txId,
-    // int? vout,
+    // Blockbook omits 0 (omitempty), as for sequence
+    int? vout,
     int? sequence,
     int? n,
     List<String>? addresses,
@@ -69,9 +80,8 @@ sealed class VinDto with _$VinDto {
       addresses: addresses!,
       isAddress: isAddress!,
       txId: txId!,
-      // Sometimes null here, won`t use it
-      // vout: vout!,
-      sequence: sequence!,
+      vout: vout ?? 0,
+      sequence: sequence ?? 0,
     );
   }
 }

@@ -1,3 +1,70 @@
+## 6.0.0
+
+Litecoin Core rejects replacements by default (`-mempoolreplacement` is off): a transaction spending
+the input of a pending one is `txn-mempool-conflict`. In 5.x the second Litecoin transfer before the
+first was confirmed was built as an RBF replacement of it and never reached the mempool
+
+### Added
+
+- `TransactionsServiceLTCImpl` (`SingingKeyCreatorLTC`): Litecoin without RBF. Inputs are the
+  confirmed outputs not spent by a pending transaction (v2 `confirmed=true` that are also in the
+  mempool aware v1 `confirmed=false`) and the outputs of own pending transactions (every input is
+  ours): the next transfer spends the unconfirmed change. Unconfirmed outputs of foreign transactions
+  are not spent. Inputs do not signal RBF, `txIdToPumpFeeBTC` is `unableToCreateTransaction`
+- `UtxoSigningKeyCreator`: the common part of the Bitcoin and Litecoin services (keys, wallet
+  address, fee, change, dust, building and signing, `initializeWalletAndGetInfo`), with the helpers
+  `prepareSenderOrThrow`, `toUtxosWithAddress`, `estimateVSize`. Implements
+  `TransactionsService<TransferParamsBTC>`
+- `PreparedUtxoTransaction` (the record of `prepareTransactionAndCalculateSize`) and
+  `UtxoEstimateFee` (the `estimateFee` callback)
+- `Vin.vout`
+- `BTCNodeRepo.fetchUtxosV1` / `fetchUtxosV2` document what the services expect from the
+  `confirmed` filter
+
+### Fixed
+
+- A pending transaction without the `rbf` field failed to parse: Blockbook omits `false`
+  (omitempty). Without the field it is derived as Blockbook does: an unconfirmed transaction with
+  an input with sequence below `0xfffffffe` (BIP-125). For Bitcoin an incoming unconfirmed non-RBF
+  transfer no longer blocks sending
+- An input without `sequence` (0, omitted by Blockbook) failed to parse, now it is 0
+- `convertMessageForOpReturn` cut a message longer than 80 bytes in the middle of a multibyte
+  character: it became U+FFFD (3 bytes) and the OP_RETURN payload grew to 82 bytes, over the default
+  relay limit (Litecoin Core, older Bitcoin Core). Now the message is truncated on a character
+  boundary and encodes to at most 80 bytes
+- Example `LTCNodeRepoImpl` (litecoinspace.org): `fetchUtxosV1(confirmed: false)` returned only
+  unconfirmed outputs, now all of them, as Blockbook
+
+### Breaking changes
+
+- `TransactionsServiceBTCImpl` is Bitcoin only: `appBlockchain` parameter removed, `network` is a
+  `BitcoinNetwork`. Litecoin - `TransactionsServiceLTCImpl` with a `LitecoinNetwork`
+- `SingingKeyCreatorBTC` is a mixin `on UtxoSigningKeyCreator` and contains only the Bitcoin
+  preparation (RBF): apply both, `with UtxoSigningKeyCreator, SingingKeyCreatorBTC`, and provide
+  `estimateFee`. Prefer calling `prepareTransactionAndCalculateSize` of the service instead of
+  applying the mixins
+- `Vin` requires `vout`
+- The `estimateFee` callback (`UtxoEstimateFee`) takes `amount` as a `String`, decimal notation
+  without an exponent (`BigRational.toDecimal`), instead of a `double`: a double loses precision
+  and writes small amounts as `1e-7`
+- `prepareTransactionAndCalculateSize` record field `pendingTransactions` renamed to
+  `replacedTransactions`: these are only the replaced RBF transactions (empty for Litecoin)
+
+### Migration
+
+- Litecoin: `TransactionsServiceBTCImpl(appBlockchain: AppBlockchain.litecoin, ...)` ->
+  `TransactionsServiceLTCImpl(...)`
+- Bitcoin: drop `appBlockchain: AppBlockchain.bitcoin` from `TransactionsServiceBTCImpl`
+- `estimateFee` callback: `required double amount` -> `required String amount`, send it to the
+  backend as is
+- Destructuring of `prepareTransactionAndCalculateSize`: `pendingTransactions: _` ->
+  `replacedTransactions: _`
+- Own `BTCNodeRepo` for Litecoin: `fetchUtxosV1(confirmed: false)` must return all unspent
+  outputs with the mempool taken into account (confirmed and unconfirmed, without the ones spent
+  by unconfirmed transactions), otherwise confirmed outputs are treated as spent
+- Own size calculation `with SingingKeyCreatorBTC` -> the service's
+  `prepareTransactionAndCalculateSize` (both services are `UtxoSigningKeyCreator`)
+
 ## 5.0.0
 
 ### Added

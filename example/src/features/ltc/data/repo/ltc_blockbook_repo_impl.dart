@@ -87,7 +87,7 @@ final class LTCBlockbookRepoImpl implements LTCExampleNodeRepo {
 
   @override
   Future<EstimateFeeModel> getEstimateFee({
-    required double amount,
+    required String amount,
     required AppBlockchain appBlockchain,
     required TokenWalletType tokenWalletType,
     String? recipientAddress,

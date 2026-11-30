@@ -25,7 +25,7 @@ _TransactionBtcNodeDto _$TransactionBtcNodeDtoFromJson(
     ),
     blockHeight: $checkedConvert('blockHeight', (v) => (v as num).toInt()),
     confirmations: $checkedConvert('confirmations', (v) => (v as num).toInt()),
-    rbf: $checkedConvert('rbf', (v) => v as bool),
+    rbf: $checkedConvert('rbf', (v) => v as bool?),
     fees: $checkedConvert('fees', (v) => v as String),
     size: $checkedConvert('size', (v) => (v as num).toInt()),
     vSize: $checkedConvert('vsize', (v) => (v as num).toInt()),
@@ -51,6 +51,7 @@ _VinDto _$VinDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('_VinDto', json, ($checkedConvert) {
       final val = _VinDto(
         txId: $checkedConvert('txid', (v) => v as String?),
+        vout: $checkedConvert('vout', (v) => (v as num?)?.toInt()),
         sequence: $checkedConvert('sequence', (v) => (v as num?)?.toInt()),
         n: $checkedConvert('n', (v) => (v as num?)?.toInt()),
         addresses: $checkedConvert(
@@ -65,6 +66,7 @@ _VinDto _$VinDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$VinDtoToJson(_VinDto instance) => <String, dynamic>{
   'txid': instance.txId,
+  'vout': instance.vout,
   'sequence': instance.sequence,
   'n': instance.n,
   'addresses': instance.addresses,

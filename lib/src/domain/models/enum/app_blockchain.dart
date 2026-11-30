@@ -118,8 +118,7 @@ enum AppBlockchain {
     mainTokenName: 'LTC',
     supportsMemoMessage: true,
     isEvm: false,
-  )
-  ;
+  );
 
   const AppBlockchain({
     required this.slug,
@@ -169,7 +168,7 @@ enum AppBlockchain {
   /// Solana
   bool get isSolana => this == solana;
 
-  /// UTXO blockchain served by `TransactionsServiceBTCImpl`
+  /// UTXO blockchain
   bool get isUtxo => this == bitcoin || this == litecoin;
 
   /// EVM compatible

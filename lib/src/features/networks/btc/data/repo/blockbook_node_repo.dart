@@ -22,22 +22,19 @@ final class BlockbookNodeRepo implements BTCNodeRepo {
   Future<List<AppUtxo>> fetchUtxosV1({
     required String address,
     bool? confirmed,
-  }) => _request(
-    BlockbookRequestUtxosV1(address: address, confirmed: confirmed),
-  );
+  }) =>
+      _request(BlockbookRequestUtxosV1(address: address, confirmed: confirmed));
 
   @override
   Future<List<AppUtxo>> fetchUtxosV2({
     required String address,
     bool? confirmed,
-  }) => _request(
-    BlockbookRequestUtxosV2(address: address, confirmed: confirmed),
-  );
+  }) =>
+      _request(BlockbookRequestUtxosV2(address: address, confirmed: confirmed));
 
   @override
-  Future<TransactionBtcNode> fetchTransaction({
-    required String txId,
-  }) => _request(BlockbookRequestTransaction(txId: txId));
+  Future<TransactionBtcNode> fetchTransaction({required String txId}) =>
+      _request(BlockbookRequestTransaction(txId: txId));
 
   /// THROWS only [AppExceptionWithCode], so that the caller gets an error
   /// code whatever went wrong:

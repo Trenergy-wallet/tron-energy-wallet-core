@@ -9,4 +9,6 @@ export 'domain/repo/btc_node_repo_base.dart';
 export 'domain/transaction.cg.dart';
 export 'domain/transfer_params.dart';
 export 'services/transactions_btc_impl.cg.dart';
+export 'services/transactions_ltc_impl.dart';
+export 'services/utxo_signing_key_creator.dart';
 export 'utils/utils.dart';

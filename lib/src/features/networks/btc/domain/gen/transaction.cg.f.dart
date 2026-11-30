@@ -301,8 +301,7 @@ as int,
 /// @nodoc
 mixin _$Vin {
 
- String get txId;// required int vout,
- int get sequence; int get n; List<String> get addresses; bool get isAddress; int get valueInSatoshi;
+ String get txId; int get vout; int get sequence; int get n; List<String> get addresses; bool get isAddress; int get valueInSatoshi;
 /// Create a copy of Vin
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -313,16 +312,16 @@ $VinCopyWith<Vin> get copyWith => _$VinCopyWithImpl<Vin>(this as Vin, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,valueInSatoshi);
+int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,valueInSatoshi);
 
 @override
 String toString() {
-  return 'Vin(txId: $txId, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
+  return 'Vin(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
 }
 
 
@@ -333,7 +332,7 @@ abstract mixin class $VinCopyWith<$Res>  {
   factory $VinCopyWith(Vin value, $Res Function(Vin) _then) = _$VinCopyWithImpl;
 @useResult
 $Res call({
- String txId, int sequence, int n, List<String> addresses, bool isAddress, int valueInSatoshi
+ String txId, int vout, int sequence, int n, List<String> addresses, bool isAddress, int valueInSatoshi
 });
 
 
@@ -350,10 +349,11 @@ class _$VinCopyWithImpl<$Res>
 
 /// Create a copy of Vin
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? sequence = null,Object? n = null,Object? addresses = null,Object? isAddress = null,Object? valueInSatoshi = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vout = null,Object? sequence = null,Object? n = null,Object? addresses = null,Object? isAddress = null,Object? valueInSatoshi = null,}) {
   return _then(_self.copyWith(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
-as String,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
+as String,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
+as int,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int,n: null == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int,addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<String>,isAddress: null == isAddress ? _self.isAddress : isAddress // ignore: cast_nullable_to_non_nullable
@@ -440,10 +440,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String txId,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String txId,  int vout,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Vin() when $default != null:
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);case _:
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);case _:
   return orElse();
 
 }
@@ -461,10 +461,10 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String txId,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String txId,  int vout,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)  $default,) {final _that = this;
 switch (_that) {
 case _Vin():
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);}
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -478,10 +478,10 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String txId,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String txId,  int vout,  int sequence,  int n,  List<String> addresses,  bool isAddress,  int valueInSatoshi)?  $default,) {final _that = this;
 switch (_that) {
 case _Vin() when $default != null:
-return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);case _:
+return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_that.isAddress,_that.valueInSatoshi);case _:
   return null;
 
 }
@@ -493,11 +493,11 @@ return $default(_that.txId,_that.sequence,_that.n,_that.addresses,_that.isAddres
 
 
 class _Vin implements Vin {
-  const _Vin({required this.txId, required this.sequence, required this.n, required final  List<String> addresses, required this.isAddress, required this.valueInSatoshi}): _addresses = addresses;
+  const _Vin({required this.txId, required this.vout, required this.sequence, required this.n, required final  List<String> addresses, required this.isAddress, required this.valueInSatoshi}): _addresses = addresses;
   
 
 @override final  String txId;
-// required int vout,
+@override final  int vout;
 @override final  int sequence;
 @override final  int n;
  final  List<String> _addresses;
@@ -520,16 +520,16 @@ _$VinCopyWith<_Vin> get copyWith => __$VinCopyWithImpl<_Vin>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,valueInSatoshi);
+int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,valueInSatoshi);
 
 @override
 String toString() {
-  return 'Vin(txId: $txId, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
+  return 'Vin(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
 }
 
 
@@ -540,7 +540,7 @@ abstract mixin class _$VinCopyWith<$Res> implements $VinCopyWith<$Res> {
   factory _$VinCopyWith(_Vin value, $Res Function(_Vin) _then) = __$VinCopyWithImpl;
 @override @useResult
 $Res call({
- String txId, int sequence, int n, List<String> addresses, bool isAddress, int valueInSatoshi
+ String txId, int vout, int sequence, int n, List<String> addresses, bool isAddress, int valueInSatoshi
 });
 
 
@@ -557,10 +557,11 @@ class __$VinCopyWithImpl<$Res>
 
 /// Create a copy of Vin
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? txId = null,Object? sequence = null,Object? n = null,Object? addresses = null,Object? isAddress = null,Object? valueInSatoshi = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? txId = null,Object? vout = null,Object? sequence = null,Object? n = null,Object? addresses = null,Object? isAddress = null,Object? valueInSatoshi = null,}) {
   return _then(_Vin(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
-as String,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
+as String,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
+as int,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int,n: null == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int,addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<String>,isAddress: null == isAddress ? _self.isAddress : isAddress // ignore: cast_nullable_to_non_nullable

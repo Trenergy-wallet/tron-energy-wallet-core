@@ -90,7 +90,7 @@ final class BTCNodeRepoImpl implements BTCNodeRepo {
   ///
   /// Not a part of core base interface [BTCNodeRepo]
   Future<EstimateFeeModel> getEstimateFee({
-    required double amount,
+    required String amount,
     required AppBlockchain appBlockchain,
     String? recipientAddress,
     String? tokenContractAddress,

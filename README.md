@@ -5,7 +5,7 @@
 ## Features
 
 - create and send transactions on TRON, TON, BITCOIN, LITECOIN, EVM, SOLANA blockchains
-- BITCOIN / LITECOIN RBF transactions
+- BITCOIN RBF transactions, LITECOIN transactions (no RBF, unconfirmed change is spent)
 - limited TON Jetton support
 
 ## Getting started
@@ -91,9 +91,17 @@ Future<void> tonExample() async {
 }
 ```
 
-Bitcoin and Litecoin share one service, `TransactionsServiceBTCImpl`: only `appBlockchain` and
-`network` differ. Instead of `rpc` it takes a `BTCNodeRepo`: `BlockbookNodeRepo` for a Blockbook
-node, or your own one for another API.
+Bitcoin and Litecoin have their own services, `TransactionsServiceBTCImpl` and
+`TransactionsServiceLTCImpl`, with the common part in `UtxoSigningKeyCreator`. They differ in what
+happens to an own pending transaction:
+- Bitcoin replaces it (RBF): the new transaction spends the same inputs, carries its outputs and
+  pays more
+- Litecoin can't: Litecoin Core rejects replacements by default (`-mempoolreplacement` is off). The
+  new transaction spends the unconfirmed change of the pending one, fee bump is not supported
+
+Instead of `rpc` they take a `BTCNodeRepo`: `BlockbookNodeRepo` for a Blockbook node, or your own
+one for another API. Litecoin needs `fetchUtxosV1(confirmed: false)` to account for the mempool:
+outputs spent by pending transactions are gone, their change is there with 0 confirmations.
 The Bitcoin wallet address is Taproot (`bc1p...`), the Litecoin one is native SegWit
 (`ltc1q...`, BIP-84 `m/84'/2'/0'/0/0`): `ltc1p...` recipients are rejected.
 
@@ -109,9 +117,8 @@ Future<void> ltcExample() async {
     ),
   );
 
-  final service = TransactionsServiceBTCImpl(
-    // Bitcoin: omit appBlockchain (bitcoin by default), network: BitcoinNetwork.signet
-    appBlockchain: AppBlockchain.litecoin,
+  // Bitcoin: TransactionsServiceBTCImpl, network: BitcoinNetwork.signet
+  final service = TransactionsServiceLTCImpl(
     network: LitecoinNetwork.testnet,
     btcNodeRepo: nodeRepo,
     estimateFee: estimateFee, // fee rates in sat/vB, e.g. from your backend
@@ -119,7 +126,7 @@ Future<void> ltcExample() async {
   );
 
   final walletInfo = await service.initializeWalletAndGetInfo(masterKey: '');
-  // Signed raw transaction, RBF enabled
+  // Signed raw transaction
   final tx = await service.createTransaction(
     params: TransferParamsBTC(
       // Bitcoin: omit appBlockchain here as well

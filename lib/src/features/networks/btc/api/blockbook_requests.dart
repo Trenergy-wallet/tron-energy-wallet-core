@@ -91,9 +91,7 @@ abstract class BlockbookRequest<RESULT, RESPONSE>
     return BlockbookRequestDetails(
       requestID: requestID,
       // The path goes as is in both cases, only the query is appended
-      path: query.isEmpty
-          ? path
-          : '$path?${Uri(queryParameters: query).query}',
+      path: query.isEmpty ? path : '$path?${Uri(queryParameters: query).query}',
       responseEncoding: ServiceReponseEncoding.fromType<RESPONSE>(),
       requestMethod: requestMethod,
       bodyString: body,
