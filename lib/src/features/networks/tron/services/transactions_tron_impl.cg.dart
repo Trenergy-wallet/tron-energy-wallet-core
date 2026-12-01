@@ -47,10 +47,6 @@ class TransactionsServiceTronImpl
 
   /// Creates and signs a TRX or TRC20 transfer
   ///
-  /// The transaction is built locally from [params]: the node only gives the
-  /// reference block (and dry runs a TRC20 transfer). Its transaction is never
-  /// signed, so a node can not swap the recipient, the amount or the token
-  ///
   /// params.message = memo field. If you include a memo, keep at least 1 TRX in
   /// your account to safely cover the additional cost
   ///
