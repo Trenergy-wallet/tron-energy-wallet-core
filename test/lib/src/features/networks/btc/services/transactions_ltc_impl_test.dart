@@ -319,16 +319,6 @@ void main() {
       );
     });
 
-    test('THROWS node error as is', () {
-      final error = AppException(code: ExceptionCode.backendGeneralError);
-      expect(
-        _service(
-          nodeRepo: FakeNodeRepo(error: error),
-        ).createTransaction(params: _params(), masterKey: ''),
-        throwsA(same(error)),
-      );
-    });
-
     test('THROWS estimateFee error as is', () {
       final error = AppException(code: ExceptionCode.backendGeneralError);
       expect(
@@ -482,7 +472,9 @@ void main() {
       expect(prepared.accountsUtxos.single.utxo.txHash, _utxoTxId);
     });
 
-    test('does not spend when the node shows it confirmed', () async {
+    // Log of 1196: on a new block /tx sees the confirmation, the list does
+    // not yet
+    test('spends own one the node already shows confirmed', () async {
       final service = _service(
         nodeRepo: FakeNodeRepo(
           confirmed: [spent],
@@ -490,13 +482,28 @@ void main() {
           txs: {ownPendingTxId: ownPending(confirmations: 1)},
         ),
       );
-      expect(
-        service.prepareTransactionAndCalculateSize(
-          params: _params(),
-          masterKey: '',
-        ),
-        throwsCode(ExceptionCode.amountIsNotPositive),
+      final prepared = await service.prepareTransactionAndCalculateSize(
+        params: _params(),
+        masterKey: '',
       );
+      expect(prepared.sumOfUtxo, BigInt.from(3183700));
+      expect(prepared.accountsUtxos.single.utxo.txHash, ownPendingTxId);
+    });
+
+    test('spends foreign one the node already shows confirmed', () async {
+      final service = _service(
+        nodeRepo: FakeNodeRepo(
+          withMempool: [incoming],
+          txs: {
+            foreignPendingTxId: foreignPending.copyWith(confirmations: 1),
+          },
+        ),
+      );
+      final prepared = await service.prepareTransactionAndCalculateSize(
+        params: _params(),
+        masterKey: '',
+      );
+      expect(prepared.sumOfUtxo, BigInt.from(500000));
     });
 
     test('THROWS amountIsNotPositive with only foreign unconfirmed', () {
@@ -605,22 +612,18 @@ void main() {
       expect(prepared.accountsUtxos, hasLength(2));
     });
 
-    test('takes an output once when v1 lags behind v2', () async {
-      // v2 already sees the transaction confirmed, v1 and /tx not yet
-      final lagging = utxo(ownPendingTxId, vout: 1, value: 3183700);
+    test('does not request the confirmed only list (v2)', () async {
       final service = _service(
         nodeRepo: FakeNodeRepo(
-          confirmed: [lagging],
-          withMempool: [ownChange],
-          txs: {ownPendingTxId: ownPending()},
+          withMempool: [utxo(_utxoTxId)],
+          error: AppException(code: ExceptionCode.rpcError),
         ),
       );
       final prepared = await service.prepareTransactionAndCalculateSize(
         params: _params(),
         masterKey: '',
       );
-      expect(prepared.accountsUtxos, hasLength(1));
-      expect(prepared.sumOfUtxo, BigInt.from(3183700));
+      expect(prepared.accountsUtxos.single.utxo.txHash, _utxoTxId);
     });
 
     test('THROWS node error of the mempool UTXO list as is', () {

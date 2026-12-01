@@ -11,8 +11,7 @@ abstract interface class BTCNodeRepo {
   /// into account (Blockbook `/api/v1/utxo/<address>?confirmed=false`):
   /// outputs spent by unconfirmed transactions are not listed, outputs of
   /// unconfirmed transactions are, with 0 confirmations.
-  /// [TransactionsServiceLTCImpl] relies on it: a confirmed output missing
-  /// here is treated as spent by a pending transaction
+  /// [TransactionsServiceLTCImpl] takes its inputs only from this list
   Future<List<AppUtxo>> fetchUtxosV1({
     required String address,
     bool? confirmed,
