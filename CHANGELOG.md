@@ -1,3 +1,15 @@
+## 6.1.1
+
+### Fixed
+
+- `TransactionsServiceLTCImpl`: the next transfer failed with `sumOfUtxo is zero` for up to a
+  minute after a new block
+
+### Changed
+
+- `TransactionsServiceLTCImpl` picks inputs as Litecoin Core does, from `fetchUtxosV1(confirmed:
+  false)` only: confirmed outputs and unconfirmed ones of own transactions
+
 ## 6.1.0
 
 `TransactionsServiceTronImpl.createTransaction` builds TRX and TRC20 transfers locally. Before, the

@@ -64,13 +64,15 @@ mixin SingingKeyCreatorLTC on UtxoSigningKeyCreator {
   @override
   bool get signalRbf => false;
 
-  /// Inputs:
-  /// - confirmed outputs not spent by a pending transaction yet
+  /// Inputs, as Litecoin Core picks them (`CWallet::AvailableCoins`,
+  /// `IsTrusted`):
+  /// - any confirmed output
   /// - outputs of own pending transactions (change, self-send)
   ///
-  /// Unconfirmed outputs of foreign transactions are not spent: if such a
-  /// transaction gets stuck, ours would get stuck too, without a way to bump
-  /// it. The backend does not count them in the available balance either
+  /// Unconfirmed outputs of foreign transactions are not spent ("unsafe" in
+  /// Litecoin Core): if such a transaction gets stuck or dropped, ours would
+  /// too, without a way to bump it. The backend does not count them in the
+  /// available balance either
   @override
   Future<PreparedUtxoTransaction> prepareTransactionAndCalculateSize({
     required TransferParamsBTC params,
@@ -94,48 +96,28 @@ mixin SingingKeyCreatorLTC on UtxoSigningKeyCreator {
     );
 
     // 2. Inputs
-    // confirmed=true ignores the mempool: an output spent by a pending
-    // transaction is still here
-    final confirmed = await btcNodeRepo.fetchUtxosV2(
-      address: spenderAddress,
-      confirmed: true,
-    );
-    // confirmed=false takes it into account: an output spent by a pending
-    // transaction is gone, its change is here with 0 confirmations
-    final withMempool = await btcNodeRepo.fetchUtxosV1(
+    // confirmed=false takes the mempool into account: an output spent by a
+    // pending transaction is gone, outputs of pending ones are here with 0
+    // confirmations
+    final unspent = await btcNodeRepo.fetchUtxosV1(
       address: spenderAddress,
       confirmed: false,
     );
-    final unspentInMempool = {for (final u in withMempool) (u.txid, u.vout)};
-    // 2.1 Confirmed ones not spent by a pending transaction. If v1 lags
-    // behind, the node rejects the conflict, no funds are lost
-    final utxos = confirmed
-        .where((u) => unspentInMempool.contains((u.txid, u.vout)))
-        .toList();
-    if (utxos.length < confirmed.length) {
-      logger.logInfoMessage(
-        name,
-        'spent by pending transactions: '
-        '${confirmed.length - utxos.length} confirmed outputs',
-      );
-    }
-    // 2.2 Unconfirmed outputs of own pending transactions. v2 may already
-    // see an output confirmed while v1 lags behind: it is taken once
-    final selected = {for (final u in utxos) (u.txid, u.vout)};
-    final unconfirmed = withMempool.where(
-      (u) => u.confirmations == 0 && !selected.contains((u.txid, u.vout)),
-    );
+    // 2.1 Confirmed ones whoever sent them
+    final utxos = unspent.where((u) => u.confirmations > 0).toList();
+    // 2.2 Unconfirmed ones of own transactions
+    final unconfirmed = unspent.where((u) => u.confirmations == 0);
     for (final txId in {for (final u in unconfirmed) u.txid}) {
       final tx = await btcNodeRepo.fetchTransaction(txId: txId);
-      // Own: every input is ours. The node sometimes shows a confirmed
-      // transaction as unconfirmed, then v2 has its outputs soon
-      final isOwnPending =
-          tx.isPending &&
+      // Own: every input is ours
+      final isOwn =
           tx.vin.isNotEmpty &&
           tx.vin.every(
             (v) => v.isAddress && v.addresses.contains(spenderAddress),
           );
-      if (!isOwnPending) {
+      // A confirmed one is spent too: on a new block /tx already sees the
+      // confirmation, the list does not yet
+      if (tx.isPending && !isOwn) {
         logger.logInfoMessage(name, 'skip unconfirmed outputs of $txId');
         continue;
       }
