@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:blockchain_utils/utils/utils.dart';
 import 'package:on_chain/solidity/contract/contract_abi.dart';
 import 'package:on_chain/tron/tron.dart';
 import 'package:tr_logger/tr_logger.dart';
@@ -40,10 +41,20 @@ class TransactionsServiceTronImpl
   /// Logger - null when the caller did not provide one (no logging)
   final TRLogger? _logger;
 
-  /// Send TRX
+  /// Lifetime of a created transaction, from the latest block (tasks 790 and
+  /// 800). The node default is 1 minute
+  static const Duration _ttl = Duration(minutes: 10);
+
+  /// Creates and signs a TRX or TRC20 transfer
   ///
   /// params.message = memo field. If you include a memo, keep at least 1 TRX in
   /// your account to safely cover the additional cost
+  ///
+  /// THROWS [AppException] [ExceptionCode.amountIsNotPositive],
+  /// [ExceptionCode.unableToCreateTransaction] (no token contract, fee limit
+  /// is not positive),
+  /// [ExceptionCode.noPrivateKeySaved]; [AppRpcException] - no valid latest
+  /// block or the TRC20 dry run failed
   @override
   Future<String> createTransaction({
     required TransferParamsTRON params,
@@ -57,109 +68,106 @@ class TransactionsServiceTronImpl
         code: ExceptionCode.amountIsNotPositive,
       );
     }
-    // Sending a transaction in TRX
-    if (params.tokenWalletType.isMaster) {
+    final owner = TronAddress(params.from);
+    final to = TronAddress(params.to);
+
+    final isTrx = params.tokenWalletType.isMaster;
+    final TronBaseContract contract;
+    if (isTrx) {
       _logger?.logInfoMessage(_name, 'creating TRX transaction');
-
-      // Create transfer contract (TRX Transfer)
-      final transferContract = TransferContract(
+      contract = TransferContract(
+        ownerAddress: owner,
+        toAddress: to,
         amount: TronHelper.toSun(params.amount.toString()),
-        ownerAddress: TronAddress(params.from),
-        toAddress: TronAddress(params.to),
+      );
+    } else {
+      _logger?.logInfoMessage(_name, 'creating non-TRX transaction');
+      final tokenContractAddress = params.tokenContractAddress;
+      if (tokenContractAddress == null) {
+        throw AppException(
+          message: 'no tokenContractAddress for non-TRX transaction',
+          code: ExceptionCode.unableToCreateTransaction,
+        );
+      }
+      if (params.feeLimitSun <= 0) {
+        throw AppException(
+          message: 'fee limit is not positive: ${params.feeLimitSun}',
+          code: ExceptionCode.unableToCreateTransaction,
+        );
+      }
+      final tokenContract = TronAddress(tokenContractAddress);
+      final transferData = ContractABI.fromJson(trc20Abi)
+          .functionFromName('transfer')
+          .encode([
+            to,
+            UnitsConverter.tokenToUnits(
+              amount: params.amount,
+              decimals: params.tokenDecimal,
+            ),
+          ]);
+      contract = TriggerSmartContract(
+        ownerAddress: owner,
+        contractAddress: tokenContract,
+        data: transferData,
       );
 
-      _logger?.logInfoMessage(_name, 'transferContract: $transferContract');
-
-      // Validate transacation and got required data like block hash and ....
-      final transaction = await rpc.request(
-        TronRequestCreateTransaction.fromContract(transferContract),
+      // Dry run on the node: a transfer that would revert (blacklisted
+      // address, not enough tokens) fails here and not after the broadcast.
+      // The transaction of the node is not used
+      final dryRun = await rpc.request(
+        TronRequestTriggerConstantContract(
+          ownerAddress: owner,
+          contractAddress: tokenContract,
+          data: BytesUtils.toHexString(transferData),
+        ),
       );
-
-      // Another way of creating transaction with memo included
-      // final transaction = await rpc.request(
-      //   TronRequestCreateTransaction(
-      //     ownerAddress: TronAddress(params.from),
-      //     toAddress: TronAddress(params.to),
-      //     amount: TronHelper.toSun(params.amount.toString()),
-      //     extraData: params.message,
-      //   ),
-      // );
-
-      // Transaction lifetime
-      // Default in the package is 1 minute, we set it ourselves to 10 minutes
-      final transactionTTL = BigInt.from(
-        DateTime.fromMillisecondsSinceEpoch(
-          transaction.rawData.timestamp.toInt(),
-          // 10 minutes TTL according to tasks 790 and 800
-        ).add(const Duration(minutes: 10)).millisecondsSinceEpoch,
+      _logger?.logInfoMessage(
+        _name,
+        'dry run: success ${dryRun.isSuccess}, energy ${dryRun.energyUsed}',
       );
-
-      final rawTr = transaction.rawData.copyWith(
-        expiration: transactionTTL,
-        data: params.message == null ? null : utf8.encode(params.message!),
-      );
-
-      // - feeLimit is not set here. See chat trenergy on 02.06.25
-      return _signTransaction(rawTr: rawTr, masterKey: masterKey);
+      if (!dryRun.isSuccess) {
+        throw AppRpcException(
+          message: dryRun.error ?? 'trc20 transfer dry run failed',
+        );
+      }
     }
-    _logger?.logInfoMessage(_name, 'creating non-TRX transaction');
-    if (params.tokenContractAddress == null) {
-      throw AppException(
-        message: 'no tokenContractAddress for non-TRX transaction',
-        code: ExceptionCode.unableToCreateTransaction,
-      );
-    }
 
-    final contract = ContractABI.fromJson(trc20Abi);
-    final function = contract.functionFromName('transfer');
-
-    // address, amount
-    final transferParams = [
-      TronAddress(params.to),
-      UnitsConverter.tokenToUnits(
-        amount: params.amount,
-        decimals: params.tokenDecimal,
+    // Reference block from blockID: its bytes 0-7 are the block number, the
+    // rest is the hash of the header
+    final block = await rpc.request(TronRequestGetBlock(idOrNum: ''));
+    final blockId = switch (block['blockID']) {
+      final String hex => BytesUtils.tryFromHexString(hex),
+      _ => null,
+    };
+    final blockTime = switch (block['block_header']) {
+      {'raw_data': {'timestamp': final Object time}} => BigintUtils.tryParse(
+        time,
       ),
-    ];
+      _ => null,
+    };
+    if (blockId == null || blockId.length != 32 || blockTime == null) {
+      throw AppRpcException(message: 'tron node returned no latest block');
+    }
 
-    final _contractAddress = TronAddress(params.tokenContractAddress!);
-
-    final transaction = await rpc.request(
-      TronRequestTriggerConstantContract(
-        ownerAddress: TronAddress(params.from),
-        contractAddress: _contractAddress,
-        data: function.encodeHex(transferParams),
+    final rawTr = TransactionRaw(
+      refBlockBytes: blockId.sublist(6, 8),
+      refBlockHash: blockId.sublist(8, 16),
+      // From the block and not the device clock, which may be off
+      expiration: blockTime + BigInt.from(_ttl.inMilliseconds),
+      // Device time keeps txID unique: two equal transfers on the same block
+      // would get one txID and the second one is rejected as a duplicate
+      timestamp: BigInt.from(
+        (params.timestamp ?? DateTime.now()).millisecondsSinceEpoch,
       ),
-    );
-
-    _logger?.logInfoMessage(_name, 'transaction: $transaction');
-
-    // An error has occurred with the request, and we need to investigate
-    // the issue to determine what is happening.
-    if (!transaction.isSuccess) {
-      throw AppRpcException(message: transaction.error.toString());
-    }
-
-    if (transaction.transaction == null) {
-      throw AppRpcException(message: 'tron network returned no transaction');
-    }
-
-    // Transaction lifetime is set for all tokens except TRX.
-    // Default in the package is 1 minute, we set it ourselves to 10 minutes
-    final transactionTTL = BigInt.from(
-      DateTime.fromMillisecondsSinceEpoch(
-        transaction.transaction!.rawData.timestamp.toInt(),
-        // 10 min TTL according to tickets 790 and 800
-      ).add(const Duration(minutes: 10)).millisecondsSinceEpoch,
-    );
-
-    // Get transactionRaw from response and make sure set fee limit
-    // If you include a memo, keep at least 1 TRX in your account to safely
-    // cover the additional cost
-    final rawTr = transaction.transaction!.rawData.copyWith(
-      feeLimit: TronHelper.toSun('100'),
-      expiration: transactionTTL,
+      contract: [
+        TransactionContract(
+          type: contract.contractType,
+          parameter: Any(typeUrl: contract.typeURL, value: contract),
+        ),
+      ],
       data: params.message == null ? null : utf8.encode(params.message!),
+      // - feeLimit is not set for TRX. See chat trenergy on 02.06.25
+      feeLimit: isTrx ? null : BigInt.from(params.feeLimitSun),
     );
 
     return _signTransaction(rawTr: rawTr, masterKey: masterKey);

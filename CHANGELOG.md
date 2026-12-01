@@ -1,3 +1,32 @@
+## 6.1.0
+
+`TransactionsServiceTronImpl.createTransaction` builds TRX and TRC20 transfers locally. Before, the
+contract came from the node (`wallet/createtransaction`, `wallet/triggerconstantcontract`) and was
+signed without a check: a node could swap the recipient, the amount or the token
+
+### Changed
+
+- The contract (`TransferContract`, `TriggerSmartContract` with `transfer(to, amount)`) is built
+  from `TransferParamsTRON`, byte for byte as the node builds it. The node only gives the latest
+  block header (`wallet/getblock`, `detail: false`): `ref_block_bytes` and `ref_block_hash` come
+  from its `blockID`
+- `expiration` is the latest block time + 10 minutes. Before, it was the `timestamp` the node set
+  when building the transaction (its clock) + 10 minutes: on a node in sync they differ by seconds
+- `timestamp` is the device time: two equal transfers on the same block get different txIDs
+- TRC20 is still dry run with `wallet/triggerconstantcontract` before the block request, a failure
+  is `AppRpcException` with the node message and nothing else is requested. The transaction of the
+  node is not used
+- TRX transfers are no longer validated by the node when created: an error (not enough TRX, the
+  same address) comes from the broadcast
+- Memo and the format of the result are unchanged
+
+### Added
+
+- `TransferParamsTRON.feeLimitSun` — fee limit of a token transfer, `defaultFeeLimitSun` 100 TRX
+  as before. A TRX transfer has no fee limit, the field is ignored
+- `TransferParamsTRON.timestamp` (`@visibleForTesting`) — time of the transaction, null - now
+- Unit tests of TRON transfers with Nile testnet node responses
+
 ## 6.0.0
 
 Litecoin Core rejects replacements by default (`-mempoolreplacement` is off): a transaction spending
