@@ -1,8 +1,6 @@
 //
 // ignore_for_file: public_member_api_docs
 
-import 'package:dio/dio.dart' show DioException, DioExceptionType;
-
 /// All exception codes
 enum ExceptionCode {
   /// When it is not possible to specify the error in detail
@@ -123,16 +121,6 @@ enum ExceptionCode {
   ;
 
   const ExceptionCode({required this.code, required this.description});
-
-  /// DioException => ExceptionCode
-  factory ExceptionCode.fromDioException(DioException? dioException) =>
-      switch (dioException?.type) {
-        DioExceptionType.connectionTimeout ||
-        DioExceptionType.sendTimeout ||
-        DioExceptionType.receiveTimeout ||
-        DioExceptionType.connectionError => connectionTimeout,
-        _ => backendGeneralError,
-      };
 
   /// Code to show to the user
   final String code;

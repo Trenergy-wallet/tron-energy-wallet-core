@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart' show DioException;
 import 'package:tron_energy_wallet_core/src/core/core.dart';
 import 'package:tron_energy_wallet_core/src/domain/models/info/estimate_fee.cg.dart';
 
@@ -29,17 +28,6 @@ abstract class AppExceptionWithCode implements Exception {
   final StackTrace? stackTrace;
 }
 
-/// PIN code decryption error
-class IncorrectPinCodeException implements Exception {
-  /// PIN code decryption error
-  IncorrectPinCodeException();
-
-  @override
-  String toString() {
-    return 'IncorrectPinCodeException: Incorrect pin-code';
-  }
-}
-
 /// General type exception
 class AppException extends AppExceptionWithCode implements Exception {
   /// General type exception
@@ -50,61 +38,6 @@ class AppException extends AppExceptionWithCode implements Exception {
   String toString() {
     return 'AppException: ${message.isNotEmpty ? message : code.description}, '
         'code: $code';
-  }
-}
-
-/// Exception for errors from backend (validations)
-class AppBackendException extends AppExceptionWithCode implements Exception {
-  /// Exception for errors from backend (validations)
-  AppBackendException({String? message, ExceptionCode? code, super.stackTrace})
-    : super(
-        message: message ?? '',
-        code: code ?? ExceptionCode.backendGeneralError,
-      );
-
-  @override
-  String toString() {
-    return 'AppBackendException: '
-        'code: $code '
-        '${message.isNotEmpty ? message : code.description}';
-  }
-}
-
-/// Exception for errors from backend (Status code is not 200)
-class AppDioException extends AppExceptionWithCode implements Exception {
-  /// Exception for errors from backend (Status code is not 200)
-  AppDioException({required this.dioException})
-    : super(
-        message: () {
-          final data = dioException.response?.data;
-          if (data is Map<String, dynamic> && data.containsKey('error')) {
-            return data['error'].toString();
-          }
-          final msg = data.toString();
-          return msg.length < 500 ? msg : msg.substring(0, 500);
-        }(),
-        code: ExceptionCode.fromDioException(dioException),
-        stackTrace: dioException.stackTrace,
-      );
-
-  /// Dio exception
-  final DioException dioException;
-
-  /// Path (endpoint)
-  String get path => dioException.requestOptions.path;
-
-  /// Server response code
-  int get statusCode =>
-      dioException.response?.statusCode ?? CoreConsts.invalidIntValue;
-
-  /// Timeout error
-  bool get isConnectionError => code == ExceptionCode.connectionTimeout;
-
-  @override
-  String toString() {
-    return 'AppDioException: dioType: ${dioException.type}, path: $path, '
-        'status code: $statusCode, code: $code, '
-        'message: ${message.isNotEmpty ? message : code.description}';
   }
 }
 
@@ -154,8 +87,7 @@ class AppBundlerRpcException extends AppExceptionWithCode implements Exception {
   int get rpcCode => bundlerError.code;
 
   /// The paymaster failed to take the gas fee from the account
-  bool get cannotChargeGas =>
-      code == ExceptionCode.insufficientBalanceToPayFee;
+  bool get cannotChargeGas => code == ExceptionCode.insufficientBalanceToPayFee;
 
   /// `AA50`/`AA51` are postOp reverts - the stage where the ERC-20
   /// paymaster charges the account
@@ -235,20 +167,5 @@ class AppFeeChangedException extends AppExceptionWithCode implements Exception {
   String toString() {
     return 'AppCommissionChangedException: message: $message,'
         ' code: $code';
-  }
-}
-
-/// Raw exception with possible stack trace in the message body
-class AppRawException extends AppExceptionWithCode implements Exception {
-  /// Raw exception with possible stack trace in the message body
-  AppRawException({
-    required super.message,
-    ExceptionCode? code,
-    super.stackTrace,
-  }) : super(code: code ?? ExceptionCode.rawException);
-
-  @override
-  String toString() {
-    return 'AppRawException: code: $code, message: $message';
   }
 }

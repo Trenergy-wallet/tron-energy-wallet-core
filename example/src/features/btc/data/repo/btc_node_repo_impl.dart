@@ -48,7 +48,7 @@ final class BTCNodeRepoImpl implements BTCNodeRepo {
       );
       return response.map((e) => e.toDomainOrThrow()).toList();
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
     }
   }
 
@@ -66,7 +66,7 @@ final class BTCNodeRepoImpl implements BTCNodeRepo {
       );
       return response.map((e) => e.toDomainOrThrow()).toList();
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
     }
   }
 
@@ -82,7 +82,7 @@ final class BTCNodeRepoImpl implements BTCNodeRepo {
       );
       return response.toDomainOrThrow();
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
     }
   }
 
@@ -112,7 +112,7 @@ final class BTCNodeRepoImpl implements BTCNodeRepo {
         txDustThreshold: BigInt.from(350),
       );
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
     }
   }
 }
