@@ -121,7 +121,7 @@ final class LTCBlockbookRepoImpl implements LTCExampleNodeRepo {
       );
       return response.data!['result'] as String;
     } on DioException catch (e) {
-      throw AppBackendException(message: 'broadcast: ${_describe(e)}');
+      throw AppRpcException(message: 'broadcast: ${_describe(e)}');
     }
   }
 
@@ -155,13 +155,13 @@ final class LTCBlockbookRepoImpl implements LTCExampleNodeRepo {
     } on AppExceptionWithCode {
       rethrow;
     } on DioException catch (e) {
-      throw AppBackendException(message: _describe(e));
+      throw AppRpcException(message: _describe(e));
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
       // An unexpected response shape fails the casts
       // ignore: avoid_catching_errors
     } on TypeError catch (e) {
-      throw AppBackendException(message: 'Unexpected response: $e');
+      throw AppRpcException(message: 'Unexpected response: $e');
     }
   }
 }

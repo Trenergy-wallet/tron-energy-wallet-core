@@ -1,3 +1,12 @@
+## 7.0.0
+
+### Breaking
+
+- `AppDioException`, `AppBackendException`, `AppRawException`, `IncorrectPinCodeException` and
+  `ExceptionCode.fromDioException` are removed: the core does not throw them, they moved to the
+  app. Exception codes are unchanged
+- `dio` is no longer a dependency
+
 ## 6.1.1
 
 ### Fixed

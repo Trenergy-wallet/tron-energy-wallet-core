@@ -96,7 +96,7 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
         .post(Uri.parse('$_baseUrl/tx'), body: rawTx)
         .timeout(CoreConsts.defaultRequestTimeout);
     if (response.statusCode != 200) {
-      throw AppBackendException(
+      throw AppRpcException(
         message: 'broadcast: ${response.statusCode} ${response.body}',
       );
     }
@@ -183,7 +183,7 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
         .get(Uri.parse('$_baseUrl$path'))
         .timeout(CoreConsts.defaultRequestTimeout);
     if (response.statusCode != 200) {
-      throw AppBackendException(
+      throw AppRpcException(
         message: '$path: ${response.statusCode} ${response.body}',
       );
     }
@@ -197,11 +197,11 @@ final class LTCNodeRepoImpl implements LTCExampleNodeRepo {
     } on AppExceptionWithCode {
       rethrow;
     } on Exception catch (e) {
-      throw AppBackendException(message: e.toString());
+      throw AppRpcException(message: e.toString());
       // An unexpected response shape fails the casts
       // ignore: avoid_catching_errors
     } on TypeError catch (e) {
-      throw AppBackendException(message: 'Unexpected response: $e');
+      throw AppRpcException(message: 'Unexpected response: $e');
     }
   }
 }

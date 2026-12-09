@@ -2,7 +2,7 @@ name: tron_energy_wallet_core
 description: The core library of Tron Energy Wallet
 repository: https://github.com/Trenergy-wallet/tron-energy-wallet-core
 issue_tracker: https://github.com/Trenergy-wallet/tron-energy-wallet-core/issues?q=is%3Aissue+is%3Aopen
-version: 6.1.1
+version: 7.0.0
 homepage: https://tr.energy/
 publish_to: 'none'
 
@@ -12,7 +12,6 @@ environment:
 dependencies:
   bitcoin_base: ^7.3.0
   blockchain_utils: ^7.1.0
-  dio: ^5.9.2
   freezed_annotation: ^3.1.0
   http: ^1.6.0
   json_annotation: ^4.9.0
@@ -40,6 +39,8 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.15.0
+  # example only
+  dio: ^5.9.2
   freezed: ^3.2.5
   json_serializable: ^6.11.2
   retrofit_generator: ^10.2.6
