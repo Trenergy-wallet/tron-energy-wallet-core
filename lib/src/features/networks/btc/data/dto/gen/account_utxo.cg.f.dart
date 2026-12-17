@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of '../account_utxo.cg.dart';
@@ -9,6 +9,7 @@ part of '../account_utxo.cg.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AppUtxoDtoV2CopyWith<AppUtxoDtoV2> get copyWith => _$AppUtxoDtoV2CopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUtxoDtoV2&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.value, value) || other.value == value)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
+  final _this = this as AppUtxoDtoV2;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUtxoDtoV2&&(identical(other.txid, _this.txid) || other.txid == _this.txid)&&(identical(other.vout, _this.vout) || other.vout == _this.vout)&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.confirmations, _this.confirmations) || other.confirmations == _this.confirmations)&&(identical(other.height, _this.height) || other.height == _this.height));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txid,vout,value,confirmations,height);
+int get hashCode {
+  final _this = this as AppUtxoDtoV2;
+  return Object.hash(runtimeType,_this.txid,_this.vout,_this.value,_this.confirmations,_this.height);
+}
 
 @override
 String toString() {
-  return 'AppUtxoDtoV2(txid: $txid, vout: $vout, value: $value, confirmations: $confirmations, height: $height)';
+  final _this = this as AppUtxoDtoV2;
+  return 'AppUtxoDtoV2(txid: ${_this.txid}, vout: ${_this.vout}, value: ${_this.value}, confirmations: ${_this.confirmations}, height: ${_this.height})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AppUtxoDtoV2CopyWithImpl<$Res>
 /// Create a copy of AppUtxoDtoV2
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txid = null,Object? vout = null,Object? value = null,Object? confirmations = null,Object? height = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppUtxoDtoV2(
 txid: null == txid ? _self.txid : txid // ignore: cast_nullable_to_non_nullable
 as String,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
 as int,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUtxoDtoV2&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.value, value) || other.value == value)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUtxoDtoV2&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.value, value) || other.value == value)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txid,vout,value,confirmations,height);
+int get hashCode {
+    return Object.hash(runtimeType,txid,vout,value,confirmations,height);
+}
 
 @override
 String toString() {
-  return 'AppUtxoDtoV2(txid: $txid, vout: $vout, value: $value, confirmations: $confirmations, height: $height)';
+    return 'AppUtxoDtoV2(txid: $txid, vout: $vout, value: $value, confirmations: $confirmations, height: $height)';
 }
 
 
@@ -297,16 +305,21 @@ $AppUtxoDtoV1CopyWith<AppUtxoDtoV1> get copyWith => _$AppUtxoDtoV1CopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUtxoDtoV1&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.satoshis, satoshis) || other.satoshis == satoshis)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
+  final _this = this as AppUtxoDtoV1;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUtxoDtoV1&&(identical(other.txid, _this.txid) || other.txid == _this.txid)&&(identical(other.vout, _this.vout) || other.vout == _this.vout)&&(identical(other.satoshis, _this.satoshis) || other.satoshis == _this.satoshis)&&(identical(other.confirmations, _this.confirmations) || other.confirmations == _this.confirmations)&&(identical(other.height, _this.height) || other.height == _this.height));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txid,vout,satoshis,confirmations,height);
+int get hashCode {
+  final _this = this as AppUtxoDtoV1;
+  return Object.hash(runtimeType,_this.txid,_this.vout,_this.satoshis,_this.confirmations,_this.height);
+}
 
 @override
 String toString() {
-  return 'AppUtxoDtoV1(txid: $txid, vout: $vout, satoshis: $satoshis, confirmations: $confirmations, height: $height)';
+  final _this = this as AppUtxoDtoV1;
+  return 'AppUtxoDtoV1(txid: ${_this.txid}, vout: ${_this.vout}, satoshis: ${_this.satoshis}, confirmations: ${_this.confirmations}, height: ${_this.height})';
 }
 
 
@@ -335,7 +348,7 @@ class _$AppUtxoDtoV1CopyWithImpl<$Res>
 /// Create a copy of AppUtxoDtoV1
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txid = null,Object? vout = null,Object? satoshis = null,Object? confirmations = null,Object? height = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppUtxoDtoV1(
 txid: null == txid ? _self.txid : txid // ignore: cast_nullable_to_non_nullable
 as String,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
 as int,satoshis: null == satoshis ? _self.satoshis : satoshis // ignore: cast_nullable_to_non_nullable
@@ -498,16 +511,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUtxoDtoV1&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.satoshis, satoshis) || other.satoshis == satoshis)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUtxoDtoV1&&(identical(other.txid, txid) || other.txid == txid)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.satoshis, satoshis) || other.satoshis == satoshis)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.height, height) || other.height == height));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txid,vout,satoshis,confirmations,height);
+int get hashCode {
+    return Object.hash(runtimeType,txid,vout,satoshis,confirmations,height);
+}
 
 @override
 String toString() {
-  return 'AppUtxoDtoV1(txid: $txid, vout: $vout, satoshis: $satoshis, confirmations: $confirmations, height: $height)';
+    return 'AppUtxoDtoV1(txid: $txid, vout: $vout, satoshis: $satoshis, confirmations: $confirmations, height: $height)';
 }
 
 

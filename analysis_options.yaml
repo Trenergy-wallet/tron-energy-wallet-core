@@ -27,6 +27,7 @@ analyzer:
     one_member_abstracts: ignore
     no_leading_underscores_for_local_identifiers: ignore
     avoid_catches_without_on_clauses: ignore
+    async_return_with_no_await: false
 
 linter:
   # The lint rules applied to this project can be customized in the

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of '../transaction.cg.dart';
@@ -9,15 +9,14 @@ part of '../transaction.cg.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$TransactionBtcNodeDto {
 
-@JsonKey(name: 'txid') String get txId;// int? version,
- List<VinDto> get vin; List<VoutDto> get vout;@JsonKey(name: 'blockHeight') int get blockHeight; int get confirmations;// Blockbook omits false (omitempty)
- bool? get rbf; String get fees; int get size;@JsonKey(name: 'vsize') int get vSize;
+@JsonKey(name: 'txid') String get txId; List<VinDto> get vin; List<VoutDto> get vout;@JsonKey(name: 'blockHeight') int get blockHeight; int get confirmations; bool? get rbf; String get fees; int get size;@JsonKey(name: 'vsize') int get vSize;
 /// Create a copy of TransactionBtcNodeDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,16 +29,21 @@ $TransactionBtcNodeDtoCopyWith<TransactionBtcNodeDto> get copyWith => _$Transact
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionBtcNodeDto&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other.vin, vin)&&const DeepCollectionEquality().equals(other.vout, vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
+  final _this = this as TransactionBtcNodeDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionBtcNodeDto&&(identical(other.txId, _this.txId) || other.txId == _this.txId)&&const DeepCollectionEquality().equals(other.vin, _this.vin)&&const DeepCollectionEquality().equals(other.vout, _this.vout)&&(identical(other.blockHeight, _this.blockHeight) || other.blockHeight == _this.blockHeight)&&(identical(other.confirmations, _this.confirmations) || other.confirmations == _this.confirmations)&&(identical(other.rbf, _this.rbf) || other.rbf == _this.rbf)&&(identical(other.fees, _this.fees) || other.fees == _this.fees)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.vSize, _this.vSize) || other.vSize == _this.vSize));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(vin),const DeepCollectionEquality().hash(vout),blockHeight,confirmations,rbf,fees,size,vSize);
+int get hashCode {
+  final _this = this as TransactionBtcNodeDto;
+  return Object.hash(runtimeType,_this.txId,const DeepCollectionEquality().hash(_this.vin),const DeepCollectionEquality().hash(_this.vout),_this.blockHeight,_this.confirmations,_this.rbf,_this.fees,_this.size,_this.vSize);
+}
 
 @override
 String toString() {
-  return 'TransactionBtcNodeDto(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
+  final _this = this as TransactionBtcNodeDto;
+  return 'TransactionBtcNodeDto(txId: ${_this.txId}, vin: ${_this.vin}, vout: ${_this.vout}, blockHeight: ${_this.blockHeight}, confirmations: ${_this.confirmations}, rbf: ${_this.rbf}, fees: ${_this.fees}, size: ${_this.size}, vSize: ${_this.vSize})';
 }
 
 
@@ -68,7 +72,7 @@ class _$TransactionBtcNodeDtoCopyWithImpl<$Res>
 /// Create a copy of TransactionBtcNodeDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = freezed,Object? fees = null,Object? size = null,Object? vSize = null,}) {
-  return _then(_self.copyWith(
+  return _then(TransactionBtcNodeDto(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String,vin: null == vin ? _self.vin : vin // ignore: cast_nullable_to_non_nullable
 as List<VinDto>,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
@@ -213,13 +217,11 @@ return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirma
 @JsonSerializable()
 
 class _TransactionBtcNodeDto extends TransactionBtcNodeDto {
-  const _TransactionBtcNodeDto({@JsonKey(name: 'txid') required this.txId, required final  List<VinDto> vin, required final  List<VoutDto> vout, @JsonKey(name: 'blockHeight') required this.blockHeight, required this.confirmations, this.rbf, required this.fees, required this.size, @JsonKey(name: 'vsize') required this.vSize}): _vin = vin,_vout = vout,super._();
+  const _TransactionBtcNodeDto({@JsonKey(name: 'txid') required this.txId, required  List<VinDto> vin, required  List<VoutDto> vout, @JsonKey(name: 'blockHeight') required this.blockHeight, required this.confirmations, this.rbf, required this.fees, required this.size, @JsonKey(name: 'vsize') required this.vSize}): _vin = vin,_vout = vout,super._();
   factory _TransactionBtcNodeDto.fromJson(Map<String, dynamic> json) => _$TransactionBtcNodeDtoFromJson(json);
 
 @override@JsonKey(name: 'txid') final  String txId;
-// int? version,
  final  List<VinDto> _vin;
-// int? version,
 @override List<VinDto> get vin {
   if (_vin is EqualUnmodifiableListView) return _vin;
   // ignore: implicit_dynamic_type
@@ -235,7 +237,6 @@ class _TransactionBtcNodeDto extends TransactionBtcNodeDto {
 
 @override@JsonKey(name: 'blockHeight') final  int blockHeight;
 @override final  int confirmations;
-// Blockbook omits false (omitempty)
 @override final  bool? rbf;
 @override final  String fees;
 @override final  int size;
@@ -254,16 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionBtcNodeDto&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other._vin, _vin)&&const DeepCollectionEquality().equals(other._vout, _vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionBtcNodeDto&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other.vin, _vin)&&const DeepCollectionEquality().equals(other.vout, _vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(_vin),const DeepCollectionEquality().hash(_vout),blockHeight,confirmations,rbf,fees,size,vSize);
+int get hashCode {
+    return Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(_vin),const DeepCollectionEquality().hash(_vout),blockHeight,confirmations,rbf,fees,size,vSize);
+}
 
 @override
 String toString() {
-  return 'TransactionBtcNodeDto(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
+    return 'TransactionBtcNodeDto(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
 }
 
 
@@ -313,8 +316,7 @@ as int,
 /// @nodoc
 mixin _$VinDto {
 
-@JsonKey(name: 'txid') String? get txId;// Blockbook omits 0 (omitempty), as for sequence
- int? get vout; int? get sequence; int? get n; List<String>? get addresses;@JsonKey(name: 'isAddress') bool? get isAddress; String? get value;
+@JsonKey(name: 'txid') String? get txId; int? get vout; int? get sequence; int? get n; List<String>? get addresses;@JsonKey(name: 'isAddress') bool? get isAddress; String? get value;
 /// Create a copy of VinDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -327,16 +329,21 @@ $VinDtoCopyWith<VinDto> get copyWith => _$VinDtoCopyWithImpl<VinDto>(this as Vin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
+  final _this = this as VinDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VinDto&&(identical(other.txId, _this.txId) || other.txId == _this.txId)&&(identical(other.vout, _this.vout) || other.vout == _this.vout)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence)&&(identical(other.n, _this.n) || other.n == _this.n)&&const DeepCollectionEquality().equals(other.addresses, _this.addresses)&&(identical(other.isAddress, _this.isAddress) || other.isAddress == _this.isAddress)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,value);
+int get hashCode {
+  final _this = this as VinDto;
+  return Object.hash(runtimeType,_this.txId,_this.vout,_this.sequence,_this.n,const DeepCollectionEquality().hash(_this.addresses),_this.isAddress,_this.value);
+}
 
 @override
 String toString() {
-  return 'VinDto(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
+  final _this = this as VinDto;
+  return 'VinDto(txId: ${_this.txId}, vout: ${_this.vout}, sequence: ${_this.sequence}, n: ${_this.n}, addresses: ${_this.addresses}, isAddress: ${_this.isAddress}, value: ${_this.value})';
 }
 
 
@@ -365,7 +372,7 @@ class _$VinDtoCopyWithImpl<$Res>
 /// Create a copy of VinDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txId = freezed,Object? vout = freezed,Object? sequence = freezed,Object? n = freezed,Object? addresses = freezed,Object? isAddress = freezed,Object? value = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(VinDto(
 txId: freezed == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String?,vout: freezed == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
 as int?,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
@@ -508,11 +515,10 @@ return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_th
 @JsonSerializable()
 
 class _VinDto extends VinDto {
-  const _VinDto({@JsonKey(name: 'txid') this.txId, this.vout, this.sequence, this.n, final  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress, this.value}): _addresses = addresses,super._();
+  const _VinDto({@JsonKey(name: 'txid') this.txId, this.vout, this.sequence, this.n,  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress, this.value}): _addresses = addresses,super._();
   factory _VinDto.fromJson(Map<String, dynamic> json) => _$VinDtoFromJson(json);
 
 @override@JsonKey(name: 'txid') final  String? txId;
-// Blockbook omits 0 (omitempty), as for sequence
 @override final  int? vout;
 @override final  int? sequence;
 @override final  int? n;
@@ -541,16 +547,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VinDto&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.value, value) || other.value == value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,value);
+int get hashCode {
+    return Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,value);
+}
 
 @override
 String toString() {
-  return 'VinDto(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
+    return 'VinDto(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, value: $value)';
 }
 
 
@@ -612,16 +620,21 @@ $VoutDtoCopyWith<VoutDto> get copyWith => _$VoutDtoCopyWithImpl<VoutDto>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoutDto&&(identical(other.value, value) || other.value == value)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
+  final _this = this as VoutDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoutDto&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.n, _this.n) || other.n == _this.n)&&(identical(other.hex, _this.hex) || other.hex == _this.hex)&&const DeepCollectionEquality().equals(other.addresses, _this.addresses)&&(identical(other.isAddress, _this.isAddress) || other.isAddress == _this.isAddress));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,value,n,hex,const DeepCollectionEquality().hash(addresses),isAddress);
+int get hashCode {
+  final _this = this as VoutDto;
+  return Object.hash(runtimeType,_this.value,_this.n,_this.hex,const DeepCollectionEquality().hash(_this.addresses),_this.isAddress);
+}
 
 @override
 String toString() {
-  return 'VoutDto(value: $value, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
+  final _this = this as VoutDto;
+  return 'VoutDto(value: ${_this.value}, n: ${_this.n}, hex: ${_this.hex}, addresses: ${_this.addresses}, isAddress: ${_this.isAddress})';
 }
 
 
@@ -650,7 +663,7 @@ class _$VoutDtoCopyWithImpl<$Res>
 /// Create a copy of VoutDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? value = freezed,Object? n = freezed,Object? hex = freezed,Object? addresses = freezed,Object? isAddress = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(VoutDto(
 value: freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as String?,n: freezed == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int?,hex: freezed == hex ? _self.hex : hex // ignore: cast_nullable_to_non_nullable
@@ -791,7 +804,7 @@ return $default(_that.value,_that.n,_that.hex,_that.addresses,_that.isAddress);c
 @JsonSerializable()
 
 class _VoutDto extends VoutDto {
-  const _VoutDto({this.value, this.n, this.hex, final  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress}): _addresses = addresses,super._();
+  const _VoutDto({this.value, this.n, this.hex,  List<String>? addresses, @JsonKey(name: 'isAddress') this.isAddress}): _addresses = addresses,super._();
   factory _VoutDto.fromJson(Map<String, dynamic> json) => _$VoutDtoFromJson(json);
 
 /// DTO Vin
@@ -822,16 +835,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoutDto&&(identical(other.value, value) || other.value == value)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoutDto&&(identical(other.value, value) || other.value == value)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other.addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,value,n,hex,const DeepCollectionEquality().hash(_addresses),isAddress);
+int get hashCode {
+    return Object.hash(runtimeType,value,n,hex,const DeepCollectionEquality().hash(_addresses),isAddress);
+}
 
 @override
 String toString() {
-  return 'VoutDto(value: $value, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
+    return 'VoutDto(value: $value, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
 }
 
 
