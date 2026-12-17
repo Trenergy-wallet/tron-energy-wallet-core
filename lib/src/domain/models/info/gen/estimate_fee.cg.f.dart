@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of '../estimate_fee.cg.dart';
@@ -9,13 +9,13 @@ part of '../estimate_fee.cg.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EstimateFeeModel {
 
- BigRational get fee; double get energy; Fees get fees;// <- for btc
- BigInt get txDustThreshold;
+ BigRational get fee; double get energy; Fees get fees; BigInt get txDustThreshold;
 /// Create a copy of EstimateFeeModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,21 @@ $EstimateFeeModelCopyWith<EstimateFeeModel> get copyWith => _$EstimateFeeModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EstimateFeeModel&&(identical(other.fee, fee) || other.fee == fee)&&(identical(other.energy, energy) || other.energy == energy)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.txDustThreshold, txDustThreshold) || other.txDustThreshold == txDustThreshold));
+  final _this = this as EstimateFeeModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EstimateFeeModel&&(identical(other.fee, _this.fee) || other.fee == _this.fee)&&(identical(other.energy, _this.energy) || other.energy == _this.energy)&&(identical(other.fees, _this.fees) || other.fees == _this.fees)&&(identical(other.txDustThreshold, _this.txDustThreshold) || other.txDustThreshold == _this.txDustThreshold));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fee,energy,fees,txDustThreshold);
+int get hashCode {
+  final _this = this as EstimateFeeModel;
+  return Object.hash(runtimeType,_this.fee,_this.energy,_this.fees,_this.txDustThreshold);
+}
 
 @override
 String toString() {
-  return 'EstimateFeeModel(fee: $fee, energy: $energy, fees: $fees, txDustThreshold: $txDustThreshold)';
+  final _this = this as EstimateFeeModel;
+  return 'EstimateFeeModel(fee: ${_this.fee}, energy: ${_this.energy}, fees: ${_this.fees}, txDustThreshold: ${_this.txDustThreshold})';
 }
 
 
@@ -64,7 +69,7 @@ class _$EstimateFeeModelCopyWithImpl<$Res>
 /// Create a copy of EstimateFeeModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fee = null,Object? energy = null,Object? fees = null,Object? txDustThreshold = null,}) {
-  return _then(_self.copyWith(
+  return _then(EstimateFeeModel(
 fee: null == fee ? _self.fee : fee // ignore: cast_nullable_to_non_nullable
 as BigRational,energy: null == energy ? _self.energy : energy // ignore: cast_nullable_to_non_nullable
 as double,fees: null == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
@@ -219,7 +224,6 @@ class _EstimateFeeModel extends EstimateFeeModel {
 @override final  BigRational fee;
 @override final  double energy;
 @override final  Fees fees;
-// <- for btc
 @override final  BigInt txDustThreshold;
 
 /// Create a copy of EstimateFeeModel
@@ -232,16 +236,18 @@ _$EstimateFeeModelCopyWith<_EstimateFeeModel> get copyWith => __$EstimateFeeMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EstimateFeeModel&&(identical(other.fee, fee) || other.fee == fee)&&(identical(other.energy, energy) || other.energy == energy)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.txDustThreshold, txDustThreshold) || other.txDustThreshold == txDustThreshold));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EstimateFeeModel&&(identical(other.fee, fee) || other.fee == fee)&&(identical(other.energy, energy) || other.energy == energy)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.txDustThreshold, txDustThreshold) || other.txDustThreshold == txDustThreshold));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fee,energy,fees,txDustThreshold);
+int get hashCode {
+    return Object.hash(runtimeType,fee,energy,fees,txDustThreshold);
+}
 
 @override
 String toString() {
-  return 'EstimateFeeModel(fee: $fee, energy: $energy, fees: $fees, txDustThreshold: $txDustThreshold)';
+    return 'EstimateFeeModel(fee: $fee, energy: $energy, fees: $fees, txDustThreshold: $txDustThreshold)';
 }
 
 
@@ -305,16 +311,21 @@ $FeesCopyWith<Fees> get copyWith => _$FeesCopyWithImpl<Fees>(this as Fees, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Fees&&(identical(other.fastestFee, fastestFee) || other.fastestFee == fastestFee)&&(identical(other.halfHourFee, halfHourFee) || other.halfHourFee == halfHourFee)&&(identical(other.economyFee, economyFee) || other.economyFee == economyFee));
+  final _this = this as Fees;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Fees&&(identical(other.fastestFee, _this.fastestFee) || other.fastestFee == _this.fastestFee)&&(identical(other.halfHourFee, _this.halfHourFee) || other.halfHourFee == _this.halfHourFee)&&(identical(other.economyFee, _this.economyFee) || other.economyFee == _this.economyFee));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fastestFee,halfHourFee,economyFee);
+int get hashCode {
+  final _this = this as Fees;
+  return Object.hash(runtimeType,_this.fastestFee,_this.halfHourFee,_this.economyFee);
+}
 
 @override
 String toString() {
-  return 'Fees(fastestFee: $fastestFee, halfHourFee: $halfHourFee, economyFee: $economyFee)';
+  final _this = this as Fees;
+  return 'Fees(fastestFee: ${_this.fastestFee}, halfHourFee: ${_this.halfHourFee}, economyFee: ${_this.economyFee})';
 }
 
 
@@ -343,7 +354,7 @@ class _$FeesCopyWithImpl<$Res>
 /// Create a copy of Fees
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fastestFee = null,Object? halfHourFee = null,Object? economyFee = null,}) {
-  return _then(_self.copyWith(
+  return _then(Fees(
 fastestFee: null == fastestFee ? _self.fastestFee : fastestFee // ignore: cast_nullable_to_non_nullable
 as int,halfHourFee: null == halfHourFee ? _self.halfHourFee : halfHourFee // ignore: cast_nullable_to_non_nullable
 as int,economyFee: null == economyFee ? _self.economyFee : economyFee // ignore: cast_nullable_to_non_nullable
@@ -499,16 +510,18 @@ _$FeesCopyWith<_Fees> get copyWith => __$FeesCopyWithImpl<_Fees>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Fees&&(identical(other.fastestFee, fastestFee) || other.fastestFee == fastestFee)&&(identical(other.halfHourFee, halfHourFee) || other.halfHourFee == halfHourFee)&&(identical(other.economyFee, economyFee) || other.economyFee == economyFee));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Fees&&(identical(other.fastestFee, fastestFee) || other.fastestFee == fastestFee)&&(identical(other.halfHourFee, halfHourFee) || other.halfHourFee == halfHourFee)&&(identical(other.economyFee, economyFee) || other.economyFee == economyFee));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fastestFee,halfHourFee,economyFee);
+int get hashCode {
+    return Object.hash(runtimeType,fastestFee,halfHourFee,economyFee);
+}
 
 @override
 String toString() {
-  return 'Fees(fastestFee: $fastestFee, halfHourFee: $halfHourFee, economyFee: $economyFee)';
+    return 'Fees(fastestFee: $fastestFee, halfHourFee: $halfHourFee, economyFee: $economyFee)';
 }
 
 

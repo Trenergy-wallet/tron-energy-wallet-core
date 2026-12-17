@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of '../transaction.cg.dart';
@@ -9,6 +9,7 @@ part of '../transaction.cg.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $TransactionBtcNodeCopyWith<TransactionBtcNode> get copyWith => _$TransactionBtc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionBtcNode&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other.vin, vin)&&const DeepCollectionEquality().equals(other.vout, vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
+  final _this = this as TransactionBtcNode;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionBtcNode&&(identical(other.txId, _this.txId) || other.txId == _this.txId)&&const DeepCollectionEquality().equals(other.vin, _this.vin)&&const DeepCollectionEquality().equals(other.vout, _this.vout)&&(identical(other.blockHeight, _this.blockHeight) || other.blockHeight == _this.blockHeight)&&(identical(other.confirmations, _this.confirmations) || other.confirmations == _this.confirmations)&&(identical(other.rbf, _this.rbf) || other.rbf == _this.rbf)&&(identical(other.fees, _this.fees) || other.fees == _this.fees)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.vSize, _this.vSize) || other.vSize == _this.vSize));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(vin),const DeepCollectionEquality().hash(vout),blockHeight,confirmations,rbf,fees,size,vSize);
+int get hashCode {
+  final _this = this as TransactionBtcNode;
+  return Object.hash(runtimeType,_this.txId,const DeepCollectionEquality().hash(_this.vin),const DeepCollectionEquality().hash(_this.vout),_this.blockHeight,_this.confirmations,_this.rbf,_this.fees,_this.size,_this.vSize);
+}
 
 @override
 String toString() {
-  return 'TransactionBtcNode(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
+  final _this = this as TransactionBtcNode;
+  return 'TransactionBtcNode(txId: ${_this.txId}, vin: ${_this.vin}, vout: ${_this.vout}, blockHeight: ${_this.blockHeight}, confirmations: ${_this.confirmations}, rbf: ${_this.rbf}, fees: ${_this.fees}, size: ${_this.size}, vSize: ${_this.vSize})';
 }
 
 
@@ -63,7 +69,7 @@ class _$TransactionBtcNodeCopyWithImpl<$Res>
 /// Create a copy of TransactionBtcNode
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vin = null,Object? vout = null,Object? blockHeight = null,Object? confirmations = null,Object? rbf = null,Object? fees = freezed,Object? size = null,Object? vSize = null,}) {
-  return _then(_self.copyWith(
+  return _then(TransactionBtcNode(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String,vin: null == vin ? _self.vin : vin // ignore: cast_nullable_to_non_nullable
 as List<Vin>,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
@@ -208,7 +214,7 @@ return $default(_that.txId,_that.vin,_that.vout,_that.blockHeight,_that.confirma
 
 
 class _TransactionBtcNode extends TransactionBtcNode {
-  const _TransactionBtcNode({required this.txId, required final  List<Vin> vin, required final  List<Vout> vout, required this.blockHeight, required this.confirmations, required this.rbf, required this.fees, required this.size, required this.vSize}): _vin = vin,_vout = vout,super._();
+  const _TransactionBtcNode({required this.txId, required  List<Vin> vin, required  List<Vout> vout, required this.blockHeight, required this.confirmations, required this.rbf, required this.fees, required this.size, required this.vSize}): _vin = vin,_vout = vout,super._();
   
 
 @override final  String txId;
@@ -243,16 +249,18 @@ _$TransactionBtcNodeCopyWith<_TransactionBtcNode> get copyWith => __$Transaction
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionBtcNode&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other._vin, _vin)&&const DeepCollectionEquality().equals(other._vout, _vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionBtcNode&&(identical(other.txId, txId) || other.txId == txId)&&const DeepCollectionEquality().equals(other.vin, _vin)&&const DeepCollectionEquality().equals(other.vout, _vout)&&(identical(other.blockHeight, blockHeight) || other.blockHeight == blockHeight)&&(identical(other.confirmations, confirmations) || other.confirmations == confirmations)&&(identical(other.rbf, rbf) || other.rbf == rbf)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.size, size) || other.size == size)&&(identical(other.vSize, vSize) || other.vSize == vSize));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(_vin),const DeepCollectionEquality().hash(_vout),blockHeight,confirmations,rbf,fees,size,vSize);
+int get hashCode {
+    return Object.hash(runtimeType,txId,const DeepCollectionEquality().hash(_vin),const DeepCollectionEquality().hash(_vout),blockHeight,confirmations,rbf,fees,size,vSize);
+}
 
 @override
 String toString() {
-  return 'TransactionBtcNode(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
+    return 'TransactionBtcNode(txId: $txId, vin: $vin, vout: $vout, blockHeight: $blockHeight, confirmations: $confirmations, rbf: $rbf, fees: $fees, size: $size, vSize: $vSize)';
 }
 
 
@@ -312,16 +320,21 @@ $VinCopyWith<Vin> get copyWith => _$VinCopyWithImpl<Vin>(this as Vin, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
+  final _this = this as Vin;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vin&&(identical(other.txId, _this.txId) || other.txId == _this.txId)&&(identical(other.vout, _this.vout) || other.vout == _this.vout)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence)&&(identical(other.n, _this.n) || other.n == _this.n)&&const DeepCollectionEquality().equals(other.addresses, _this.addresses)&&(identical(other.isAddress, _this.isAddress) || other.isAddress == _this.isAddress)&&(identical(other.valueInSatoshi, _this.valueInSatoshi) || other.valueInSatoshi == _this.valueInSatoshi));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(addresses),isAddress,valueInSatoshi);
+int get hashCode {
+  final _this = this as Vin;
+  return Object.hash(runtimeType,_this.txId,_this.vout,_this.sequence,_this.n,const DeepCollectionEquality().hash(_this.addresses),_this.isAddress,_this.valueInSatoshi);
+}
 
 @override
 String toString() {
-  return 'Vin(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
+  final _this = this as Vin;
+  return 'Vin(txId: ${_this.txId}, vout: ${_this.vout}, sequence: ${_this.sequence}, n: ${_this.n}, addresses: ${_this.addresses}, isAddress: ${_this.isAddress}, valueInSatoshi: ${_this.valueInSatoshi})';
 }
 
 
@@ -350,7 +363,7 @@ class _$VinCopyWithImpl<$Res>
 /// Create a copy of Vin
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? txId = null,Object? vout = null,Object? sequence = null,Object? n = null,Object? addresses = null,Object? isAddress = null,Object? valueInSatoshi = null,}) {
-  return _then(_self.copyWith(
+  return _then(Vin(
 txId: null == txId ? _self.txId : txId // ignore: cast_nullable_to_non_nullable
 as String,vout: null == vout ? _self.vout : vout // ignore: cast_nullable_to_non_nullable
 as int,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
@@ -493,7 +506,7 @@ return $default(_that.txId,_that.vout,_that.sequence,_that.n,_that.addresses,_th
 
 
 class _Vin implements Vin {
-  const _Vin({required this.txId, required this.vout, required this.sequence, required this.n, required final  List<String> addresses, required this.isAddress, required this.valueInSatoshi}): _addresses = addresses;
+  const _Vin({required this.txId, required this.vout, required this.sequence, required this.n, required  List<String> addresses, required this.isAddress, required this.valueInSatoshi}): _addresses = addresses;
   
 
 @override final  String txId;
@@ -520,16 +533,18 @@ _$VinCopyWith<_Vin> get copyWith => __$VinCopyWithImpl<_Vin>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vin&&(identical(other.txId, txId) || other.txId == txId)&&(identical(other.vout, vout) || other.vout == vout)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.n, n) || other.n == n)&&const DeepCollectionEquality().equals(other.addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress)&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,valueInSatoshi);
+int get hashCode {
+    return Object.hash(runtimeType,txId,vout,sequence,n,const DeepCollectionEquality().hash(_addresses),isAddress,valueInSatoshi);
+}
 
 @override
 String toString() {
-  return 'Vin(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
+    return 'Vin(txId: $txId, vout: $vout, sequence: $sequence, n: $n, addresses: $addresses, isAddress: $isAddress, valueInSatoshi: $valueInSatoshi)';
 }
 
 
@@ -587,16 +602,21 @@ $VoutCopyWith<Vout> get copyWith => _$VoutCopyWithImpl<Vout>(this as Vout, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vout&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
+  final _this = this as Vout;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Vout&&(identical(other.valueInSatoshi, _this.valueInSatoshi) || other.valueInSatoshi == _this.valueInSatoshi)&&(identical(other.n, _this.n) || other.n == _this.n)&&(identical(other.hex, _this.hex) || other.hex == _this.hex)&&const DeepCollectionEquality().equals(other.addresses, _this.addresses)&&(identical(other.isAddress, _this.isAddress) || other.isAddress == _this.isAddress));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,valueInSatoshi,n,hex,const DeepCollectionEquality().hash(addresses),isAddress);
+int get hashCode {
+  final _this = this as Vout;
+  return Object.hash(runtimeType,_this.valueInSatoshi,_this.n,_this.hex,const DeepCollectionEquality().hash(_this.addresses),_this.isAddress);
+}
 
 @override
 String toString() {
-  return 'Vout(valueInSatoshi: $valueInSatoshi, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
+  final _this = this as Vout;
+  return 'Vout(valueInSatoshi: ${_this.valueInSatoshi}, n: ${_this.n}, hex: ${_this.hex}, addresses: ${_this.addresses}, isAddress: ${_this.isAddress})';
 }
 
 
@@ -625,7 +645,7 @@ class _$VoutCopyWithImpl<$Res>
 /// Create a copy of Vout
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? valueInSatoshi = null,Object? n = null,Object? hex = null,Object? addresses = null,Object? isAddress = null,}) {
-  return _then(_self.copyWith(
+  return _then(Vout(
 valueInSatoshi: null == valueInSatoshi ? _self.valueInSatoshi : valueInSatoshi // ignore: cast_nullable_to_non_nullable
 as int,n: null == n ? _self.n : n // ignore: cast_nullable_to_non_nullable
 as int,hex: null == hex ? _self.hex : hex // ignore: cast_nullable_to_non_nullable
@@ -766,7 +786,7 @@ return $default(_that.valueInSatoshi,_that.n,_that.hex,_that.addresses,_that.isA
 
 
 class _Vout implements Vout {
-  const _Vout({required this.valueInSatoshi, required this.n, required this.hex, required final  List<String> addresses, required this.isAddress}): _addresses = addresses;
+  const _Vout({required this.valueInSatoshi, required this.n, required this.hex, required  List<String> addresses, required this.isAddress}): _addresses = addresses;
   
 
 @override final  int valueInSatoshi;
@@ -791,16 +811,18 @@ _$VoutCopyWith<_Vout> get copyWith => __$VoutCopyWithImpl<_Vout>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vout&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Vout&&(identical(other.valueInSatoshi, valueInSatoshi) || other.valueInSatoshi == valueInSatoshi)&&(identical(other.n, n) || other.n == n)&&(identical(other.hex, hex) || other.hex == hex)&&const DeepCollectionEquality().equals(other.addresses, _addresses)&&(identical(other.isAddress, isAddress) || other.isAddress == isAddress));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,valueInSatoshi,n,hex,const DeepCollectionEquality().hash(_addresses),isAddress);
+int get hashCode {
+    return Object.hash(runtimeType,valueInSatoshi,n,hex,const DeepCollectionEquality().hash(_addresses),isAddress);
+}
 
 @override
 String toString() {
-  return 'Vout(valueInSatoshi: $valueInSatoshi, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
+    return 'Vout(valueInSatoshi: $valueInSatoshi, n: $n, hex: $hex, addresses: $addresses, isAddress: $isAddress)';
 }
 
 
